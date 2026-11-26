@@ -2,6 +2,8 @@
 
 A premium, map-based web application that helps Indian citizens instantly find government administrative offices — District Collector, RTO, Municipal Corporation, Tehsil, Passport Seva Kendra, Police, Courts, and 30+ more.
 
+> 🎓 **College Project** — built by a team of three members (see [Team & Responsibilities](#-team--responsibilities)).
+
 ---
 
 ## 🖼️ Features
@@ -22,7 +24,7 @@ A premium, map-based web application that helps Indian citizens instantly find g
 ## 📁 Project Structure
 
 ```
-gov locator 1/
+gov-locator/
 ├── client/                  # Frontend (HTML + CSS + JS)
 │   ├── index.html           # Main HTML page
 │   ├── style.css            # Premium dark-mode stylesheet
@@ -42,15 +44,11 @@ gov locator 1/
 ### Prerequisites
 - **Node.js** v16+ — https://nodejs.org/
 
----
-
 ### Step 1: Start the Backend Server
 
-Open **Terminal / PowerShell** and run:
-
-```powershell
+```bash
 # Navigate to the server folder
-cd "c:\Users\HP\Downloads\gov locator 1\server"
+cd server
 
 # Install dependencies (only needed once)
 npm install
@@ -69,19 +67,9 @@ You should see:
 
 > ✅ Keep this terminal window open while using the app.
 
----
-
 ### Step 2: Open the Frontend
 
-Open the file directly in your browser:
-
-```
-c:\Users\HP\Downloads\gov locator 1\client\index.html
-```
-
-Or drag the `index.html` file into Chrome / Edge.
-
----
+Open `client/index.html` directly in your browser (Chrome / Edge), or drag the file into the browser window.
 
 ### ✅ That's it! The app is running.
 
@@ -89,18 +77,30 @@ Or drag the `index.html` file into Chrome / Edge.
 
 ---
 
+## 🔑 Google Maps API Key Setup
+
+This app needs a Google Maps JavaScript API key.
+
+1. Get a key from the [Google Cloud Console](https://console.cloud.google.com/) (enable **Maps JavaScript API**).
+2. Open `client/index.html` and replace `YOUR_API_KEY` in the Maps script tag with your key.
+3. Restrict the key (HTTP referrers + Maps JavaScript API only) so it can't be misused.
+
+> ⚠️ Never commit a real, unrestricted API key to a public repository.
+
+---
+
 ## 🌐 API Endpoints
 
-| Method | Endpoint                   | Description                          |
-|--------|---------------------------|--------------------------------------|
-| GET    | `/api/offices`            | Get all offices                      |
-| GET    | `/api/offices?category=rto` | Filter by category                 |
-| GET    | `/api/offices?city=Bhopal` | Filter by city                      |
-| GET    | `/api/offices?q=passport` | Search by keyword                   |
-| GET    | `/api/offices/:id`        | Get single office by ID              |
-| GET    | `/api/categories`         | Get all category definitions         |
-| GET    | `/api/cities`             | Get distinct cities                  |
-| GET    | `/api/stats`              | Get summary stats                    |
+| Method | Endpoint                      | Description                    |
+|--------|-------------------------------|--------------------------------|
+| GET    | `/api/offices`                | Get all offices                |
+| GET    | `/api/offices?category=rto`   | Filter by category             |
+| GET    | `/api/offices?city=Bhopal`    | Filter by city                 |
+| GET    | `/api/offices?q=passport`     | Search by keyword              |
+| GET    | `/api/offices/:id`            | Get single office by ID        |
+| GET    | `/api/categories`             | Get all category definitions   |
+| GET    | `/api/cities`                 | Get distinct cities            |
+| GET    | `/api/stats`                  | Get summary stats              |
 
 **Example:**
 ```
@@ -111,57 +111,53 @@ http://localhost:5000/api/offices?category=rto&city=Bhopal
 
 ## 🗂️ Office Categories Available
 
-| Category         | Label                | Emoji |
-|-----------------|----------------------|-------|
-| collectorate    | District Collector   | 🏢    |
-| tehsil          | Tehsil / SDM         | 📋    |
-| rto             | RTO                  | 🚗    |
-| municipal       | Municipal Corp.      | 🏙️    |
-| block           | Block Office         | 🌾    |
-| police          | Police               | 👮    |
-| passport        | Passport Service     | 🛂    |
-| court           | Court                | ⚖️    |
-| incometax       | Income Tax           | 💰    |
-| postoffice      | Post Office          | 📮    |
-| labour          | Labour Office        | 👷    |
-| food_supply     | Food & Civil Supply  | 🥛    |
-| electricity     | Electricity Board    | ⚡    |
-| health          | Health Dept.         | 🏥    |
-| land            | Land Records         | 📜    |
-
----
-
-## 🔑 Google Maps API Key
-
-The app uses:
-```
-AIzaSyCHxy_LtS2Bi8JG16IfJ_s2cDTeTRtMFe8
-```
-This key is already embedded in `client/index.html`.
+| Category      | Label               | Emoji |
+|---------------|---------------------|-------|
+| collectorate  | District Collector  | 🏢    |
+| tehsil        | Tehsil / SDM        | 📋    |
+| rto           | RTO                 | 🚗    |
+| municipal     | Municipal Corp.     | 🏙️    |
+| block         | Block Office        | 🌾    |
+| police        | Police              | 👮    |
+| passport      | Passport Service    | 🛂    |
+| court         | Court               | ⚖️    |
+| incometax     | Income Tax          | 💰    |
+| postoffice    | Post Office         | 📮    |
+| labour        | Labour Office       | 👷    |
+| food_supply   | Food & Civil Supply | 🥛    |
+| electricity   | Electricity Board   | ⚡    |
+| health        | Health Dept.        | 🏥    |
+| land          | Land Records        | 📜    |
 
 ---
 
 ## 🏗️ Tech Stack
 
-| Layer     | Technology                              |
-|-----------|----------------------------------------|
-| Frontend  | HTML5, Vanilla CSS, Vanilla JavaScript  |
-| Map       | Google Maps JavaScript API              |
-| Backend   | Node.js + Express                       |
-| Database  | In-memory JS array (no DB setup needed) |
-| Design    | Dark Mode, Glassmorphism, CSS Animations|
-| Fonts     | Inter + Plus Jakarta Sans (Google Fonts)|
+| Layer    | Technology                               |
+|----------|------------------------------------------|
+| Frontend | HTML5, Vanilla CSS, Vanilla JavaScript   |
+| Map      | Google Maps JavaScript API               |
+| Backend  | Node.js + Express                        |
+| Database | In-memory JS array (no DB setup needed)  |
+| Design   | Dark Mode, Glassmorphism, CSS Animations |
+| Fonts    | Inter + Plus Jakarta Sans (Google Fonts) |
 
 ---
 
-## 👥 Agent Division of Work
+## 👥 Team & Responsibilities
 
-| Agent | Role | Deliverables |
-|-------|------|-------------|
-| **Agent 1** | System Designer | Architecture, tech stack, DB schema, folder structure, API plan |
-| **Agent 2** | Backend Developer | Express server, REST API, office data model, all 5 endpoints |
-| **Agent 3** | Frontend Developer | HTML/CSS/JS, Google Maps, filters, search, device panel, animations |
-| **Agent 4** | Integrator & Tester | API integration, fallback logic, filter testing, marker sync, RTO filter verified ✅ |
+This project was designed and built by three team members, each owning a clear part of the system.
+
+| Member | Role | Responsibilities |
+|--------|------|------------------|
+| **Member 1 — [Vaibhav kumar]** | System Designer & Backend Developer | • Overall architecture, tech stack selection and folder structure<br>• REST API design and Express server (`server/index.js`)<br>• Office data model and dataset of 32 offices (`server/data/offices.js`)<br>• Implementation of all API endpoints (offices, categories, cities, stats, search/filter) |
+| **Member 2 — [Vinay verma]** | Frontend Developer & UI/UX Designer | • HTML structure and responsive layout (`client/index.html`)<br>• Premium dark-mode styling, glassmorphism and animations (`client/style.css`)<br>• Google Maps integration with custom emoji markers<br>• Search bar, category/city filters and Office Detail Panel (`client/app.js`)<br>• "Get Directions" and "My Location" features |
+| **Member 3 — [Vaibhav singh deshwal]** | Integrator, Tester & Documentation Lead | • Connecting frontend with backend APIs<br>• Offline fallback logic (built-in data of 15 offices)<br>• Testing filters, search, marker sync and responsiveness<br>• Bug fixing and quality checks<br>• README, project report, GitHub repository setup and presentation |
+
+### 🤝 Shared Responsibilities
+- Collecting and verifying government office data (addresses, phone numbers, working hours)
+- Code reviews and weekly team discussions
+- Final project demo and viva preparation
 
 ---
 
