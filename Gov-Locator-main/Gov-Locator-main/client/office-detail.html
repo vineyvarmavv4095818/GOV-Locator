@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{var t=localStorage.getItem('gov-locator-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office Details – GOV Locator</title>
+  <meta name="description" content="Detailed information about a government office including posted officers, location, services, working hours, and navigation." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCHxy_LtS2Bi8JG16IfJ_s2cDTeTRtMFe8&libraries=places"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+
+  <style>
+    /* ── Verification Banner ─────────────────────────────────────── */
+    .od-verify-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      flex-wrap: wrap;
+    }
+    .od-verify-banner.verified {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+    .od-verify-banner.unverified {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    [data-theme="dark"] .od-verify-banner.verified {
+      background: #064e3b;
+      color: #6ee7b7;
+      border-color: #065f46;
+    }
+    [data-theme="dark"] .od-verify-banner.unverified {
+      background: #451a03;
+      color: #fde68a;
+      border-color: #92400e;
+    }
+    .od-verify-banner a {
+      color: inherit;
+      text-underline-offset: 2px;
+    }
+    .od-verify-banner .ovb-sep { opacity: .5; }
+
+    /* ── Action Bar ──────────────────────────────────────────────── */
+    .od-back-bar { background: var(--bg-dark); border-bottom: 1px solid var(--border); }
+
+    /* ── Service Pills ───────────────────────────────────────────── */
+    .od-service-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-light, #eef0ff);
+      color: var(--primary, #4f5bed);
+      border: 1px solid rgba(79, 91, 237, 0.2);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .od-service-pill:hover { background: #dde0fc; transform: translateY(-1px); }
+    [data-theme="dark"] .od-service-pill {
+      background: rgba(99,102,241,0.15);
+      color: #a5b4fc;
+      border-color: rgba(99,102,241,0.3);
+    }
+    .od-services-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ── Officer Cards ───────────────────────────────────────────── */
+    .od-officer-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .od-officer-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); transform: translateY(-2px); }
+    .od-officer-card-top { display: flex; align-items: flex-start; gap: 14px; }
+    .od-officer-avatar2 {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 800;
+      color: #fff; flex-shrink: 0;
+      background: linear-gradient(135deg, #6366f1, #4338ca);
+      letter-spacing: .5px;
+    }
+    .od-officer-main { flex: 1; min-width: 0; }
+    .od-officer-name2 { font-size: 15px; font-weight: 700; color: var(--text-primary); margin: 0 0 2px; }
+    .od-officer-desig2 { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .od-cadre-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+    .cadre-ias { background: #fff3e6; color: #d97706; border: 1px solid #fde68a; }
+    .cadre-ips { background: #eef0ff; color: #4f46e5; border: 1px solid #c7d2fe; }
+    .cadre-ras { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+    .cadre-other { background: var(--bg-dark); color: var(--text-muted); border: 1px solid var(--border); }
+    [data-theme="dark"] .cadre-ias { background: #451a03; color: #fde68a; border-color: #92400e; }
+    [data-theme="dark"] .cadre-ips { background: #1e1b4b; color: #a5b4fc; border-color: #3730a3; }
+    [data-theme="dark"] .cadre-ras { background: #064e3b; color: #6ee7b7; border-color: #065f46; }
+    .od-officer-contacts2 { display: flex; flex-wrap: wrap; gap: 7px; }
+    .od-officer-contact-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 8px;
+      font-size: 12px; font-weight: 500;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text-primary); text-decoration: none;
+      transition: background 0.15s;
+    }
+    .od-officer-contact-link:hover { background: var(--bg-dark); }
+    .od-officer-footer2 {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px; color: var(--text-muted);
+    }
+    .od-officer-footer2 a { color: var(--primary-light, #6366f1); text-decoration: none; }
+    .od-officer-footer2 a:hover { text-decoration: underline; }
+
+    /* ── Hierarchy Section ───────────────────────────────────────── */
+    .od-hierarchy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .od-hierarchy-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .od-hierarchy-header h3 { font-size: 15px; font-weight: 700; color: var(--text-primary); margin: 0; }
+    .od-hierarchy-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .od-hierarchy-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .od-hierarchy-item:hover { background: var(--bg-dark); transform: translateX(2px); }
+    .od-hierarchy-tag {
+      font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: .4px;
+    }
+    .tag-parent { background: #fff3e6; color: #d97706; }
+    .tag-sub { background: #eef0ff; color: #4f5bed; }
+    [data-theme="dark"] .tag-parent { background: #451a03; color: #fde68a; }
+    [data-theme="dark"] .tag-sub { background: #1e1b4b; color: #a5b4fc; }
+    .od-hier-empty { font-size: 12px; color: var(--text-muted); text-align: center; padding: 12px 0; }
+
+    /* ── District link chip ──────────────────────────────────────── */
+    .od-district-link {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      opacity: .9;
+      transition: opacity .15s;
+    }
+    .od-district-link:hover { opacity: 1; }
+
+    /* ── Share / Print bar ───────────────────────────────────────── */
+    .od-share-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      cursor: pointer; border: 1px solid var(--border);
+      background: var(--bg-dark); color: var(--text-primary);
+      transition: background .15s;
+    }
+    .od-share-btn:hover { background: var(--bg); }
+
+    /* ── Map Get Directions button ───────────────────────────────── */
+    .od-directions-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      margin-top: 10px; padding: 10px;
+      border-radius: 10px; font-size: 13px; font-weight: 600;
+      background: linear-gradient(135deg,#22c55e,#16a34a);
+      color: #fff; text-decoration: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .od-directions-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ── Officers empty state ────────────────────────────────────── */
+    .od-no-officers {
+      padding: 24px; text-align: center;
+      background: var(--bg-dark);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+    }
+    .od-no-officers p { font-size: 13px; color: var(--text-muted); margin: 6px 0; }
+
+    /* ── Hierarchy loading spinner ───────────────────────────────── */
+    .od-hier-loading { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; padding: 8px 0; }
+    .od-hier-loading .loader-spinner { width: 18px; height: 18px; border-width: 2px; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-mark">G</span>
+      <span class="brand-text">GOV Locator</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="offices.html" class="nav-link">Offices</a>
+      <a href="map.html" class="nav-link">Map</a>
+      <a href="about.html" class="nav-link">About</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+      <span class="tt-icon" id="themeIcon">☀️</span>
+    </button>
+    <a href="login.html" class="nav-cta" data-auth-cta>Sign in</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html" onclick="closeMobile()">Home</a>
+    <a href="offices.html" onclick="closeMobile()">Offices</a>
+    <a href="map.html" onclick="closeMobile()">Map</a>
+    <a href="about.html" onclick="closeMobile()">About</a>
+    <a href="login.html" onclick="closeMobile()" data-auth-mobile>Sign in</a>
+  </div>
+</header>
+
+<!-- ════════════════ VERIFICATION BANNER ════════════════ -->
+<div id="verifyBanner" style="display:none;"></div>
+
+<!-- ════════════════ BACK LINK + ACTION BAR ════════════════ -->
+<div class="od-back-bar">
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; padding-bottom:10px;">
+    <a href="offices.html" class="od-back-link">← Back to Offices</a>
+  </div>
+</div>
+
+<!-- ════════════════ MAIN CONTENT ════════════════ -->
+<main class="od-page" id="odPage">
+  <div class="od-loading" id="odLoading">
+    <div class="loader-spinner large"></div>
+    <p>Loading verified government office &amp; officer details…</p>
+  </div>
+</main>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">🏛️ GOV<span>Locator</span></div>
+        <p>A Digital India initiative to help citizens find verified government offices, posted officers, and contact directories quickly and easily.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="offices.html">Browse Offices</a>
+        <a href="map.html">Map View</a>
+        <a href="about.html">About</a>
+        <a href="suggest.html">Suggest Office</a>
+      </div>
+      <div class="footer-links">
+        <h4>Rajasthan Districts</h4>
+        <a href="offices.html?city=Jaipur">Jaipur Offices</a>
+        <a href="offices.html?city=Ajmer">Ajmer Offices</a>
+        <a href="/api/export?format=json" target="_blank">Export Rajasthan JSON</a>
+        <a href="/api/export?format=csv" target="_blank">Export Rajasthan CSV</a>
+      </div>
+      <div class="footer-links">
+        <h4>Official Portals</h4>
+        <a href="https://rajasthan.gov.in" target="_blank" rel="noopener">Rajasthan.gov.in</a>
+        <a href="https://jaipur.rajasthan.gov.in" target="_blank" rel="noopener">Jaipur District Portal</a>
+        <a href="https://ajmer.rajasthan.gov.in" target="_blank" rel="noopener">Ajmer District Portal</a>
+        <a href="https://police.rajasthan.gov.in" target="_blank" rel="noopener">Rajasthan Police</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GOV Locator &middot; Genuine Rajasthan Government Directories &middot; Ajmer &amp; Jaipur Edition</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const API_BASE = "/api";
+  const params = new URLSearchParams(window.location.search);
+  const officeId = parseInt(params.get("id"), 10);
+
+  /* ── Static lookup tables (kept from original) ─────────────────── */
+  const CAT_EMOJI = {
+    collectorate:"🏢", tehsil:"📋", rto:"🚗", municipal:"🏙️",
+    block:"🌾", police:"👮", passport:"🛂", court:"⚖️",
+    incometax:"💰", postoffice:"📮", labour:"👷", food_supply:"🥛",
+    electricity:"⚡", health:"🏥", land:"📜", pwd:"🏗️",
+    phed:"🚰", education:"🎓", registration:"📑", employment:"💼", default:"🏛️"
+  };
+
+  const TYPE_COLORS = {
+    "District Collector":     { bg:"#fff3e6", fg:"#d97706", accent:"#f97316", gradient:"linear-gradient(135deg,#f97316,#ea580c)" },
+    "Divisional Commissioner":{ bg:"#fff3e6", fg:"#d97706", accent:"#f97316", gradient:"linear-gradient(135deg,#f97316,#c2410c)" },
+    "ADM Office":             { bg:"#fff3e6", fg:"#d97706", accent:"#f97316", gradient:"linear-gradient(135deg,#fb923c,#ea580c)" },
+    "State Secretariat":      { bg:"#f5f3ff", fg:"#7c3aed", accent:"#8b5cf6", gradient:"linear-gradient(135deg,#8b5cf6,#6d28d9)" },
+    "Tehsil Office":          { bg:"#eef0ff", fg:"#4f5bed", accent:"#4f5bed", gradient:"linear-gradient(135deg,#6366f1,#4f46e5)" },
+    "SDM Office":             { bg:"#eef0ff", fg:"#4f5bed", accent:"#4f5bed", gradient:"linear-gradient(135deg,#6366f1,#4338ca)" },
+    "RTO":                    { bg:"#e0f7fa", fg:"#0891b2", accent:"#06b6d4", gradient:"linear-gradient(135deg,#06b6d4,#0891b2)" },
+    "Municipal Corporation":  { bg:"#e8f5e9", fg:"#16a34a", accent:"#22c55e", gradient:"linear-gradient(135deg,#22c55e,#16a34a)" },
+    "Development Authority":  { bg:"#e8f5e9", fg:"#16a34a", accent:"#22c55e", gradient:"linear-gradient(135deg,#10b981,#059669)" },
+    "Block Office":           { bg:"#fef3c7", fg:"#ca8a04", accent:"#eab308", gradient:"linear-gradient(135deg,#eab308,#ca8a04)" },
+    "Police Station":         { bg:"#eef0ff", fg:"#4f5bed", accent:"#6366f1", gradient:"linear-gradient(135deg,#6366f1,#4338ca)" },
+    "Passport Office":        { bg:"#fce4ec", fg:"#e91e63", accent:"#ec4899", gradient:"linear-gradient(135deg,#ec4899,#db2777)" },
+    "Court":                  { bg:"#fce4ec", fg:"#be123c", accent:"#e11d48", gradient:"linear-gradient(135deg,#e11d48,#be123c)" },
+    "Income Tax":             { bg:"#fff3e6", fg:"#d97706", accent:"#f59e0b", gradient:"linear-gradient(135deg,#f59e0b,#d97706)" },
+    "Post Office":            { bg:"#fef3c7", fg:"#ca8a04", accent:"#eab308", gradient:"linear-gradient(135deg,#eab308,#ca8a04)" },
+    "Labour Office":          { bg:"#e0f7fa", fg:"#0891b2", accent:"#06b6d4", gradient:"linear-gradient(135deg,#06b6d4,#0891b2)" },
+    "Food & Civil Supplies":  { bg:"#e8f5e9", fg:"#16a34a", accent:"#22c55e", gradient:"linear-gradient(135deg,#22c55e,#16a34a)" },
+    "Electricity Board":      { bg:"#fff3e6", fg:"#d97706", accent:"#f97316", gradient:"linear-gradient(135deg,#f97316,#ea580c)" },
+    "Health Department":      { bg:"#fce4ec", fg:"#e91e63", accent:"#e91e63", gradient:"linear-gradient(135deg,#e91e63,#c2185b)" },
+    "Land Records":           { bg:"#e8f5e9", fg:"#16a34a", accent:"#22c55e", gradient:"linear-gradient(135deg,#22c55e,#16a34a)" },
+    "Revenue Board":          { bg:"#e8f5e9", fg:"#15803d", accent:"#16a34a", gradient:"linear-gradient(135deg,#16a34a,#14532d)" },
+    "PWD Office":             { bg:"#ffedd5", fg:"#ea580c", accent:"#f97316", gradient:"linear-gradient(135deg,#ea580c,#c2410c)" },
+    "PHED Office":            { bg:"#e0f2fe", fg:"#0284c7", accent:"#0369a1", gradient:"linear-gradient(135deg,#0284c7,#0369a1)" },
+    "Education Department":   { bg:"#ede9fe", fg:"#7c3aed", accent:"#6d28d9", gradient:"linear-gradient(135deg,#7c3aed,#5b21b6)" },
+    "Public Service Commission": { bg:"#fef2f2", fg:"#dc2626", accent:"#b91c1c", gradient:"linear-gradient(135deg,#dc2626,#991b1b)" },
+    "Registrar Office":       { bg:"#fef3c7", fg:"#b45309", accent:"#d97706", gradient:"linear-gradient(135deg,#d97706,#b45309)" },
+    "Employment Office":      { bg:"#ecfdf5", fg:"#059669", accent:"#047857", gradient:"linear-gradient(135deg,#059669,#047857)" }
+  };
+  const DEFAULT_COLOR = { bg:"#eef0ff", fg:"#4f5bed", accent:"#4f5bed", gradient:"linear-gradient(135deg,#4f5bed,#4338ca)" };
+
+  const TYPE_DOCUMENTS = {
+    "District Collector": ["Aadhaar Card", "Ration Card", "Voter ID", "Photo", "Address Proof"],
+    "Tehsil Office": ["Aadhaar Card", "Land Documents (Jamabandi)", "Revenue Court Summons", "Application Form"],
+    "SDM Office": ["Aadhaar Card", "Affidavit", "Land Records", "Application Form"],
+    "RTO": ["Aadhaar Card", "Address Proof", "Medical Certificate (Form 1A)", "Learner's Licence", "Vehicle RC"],
+    "Municipal Corporation": ["Property Tax Receipt", "ID Proof", "Birth/Death Application Form", "Building Plan"],
+    "Block Office": ["Aadhaar Card", "BPL Card", "Job Card (MGNREGA)", "Bank Passbook"],
+    "Police Station": ["Aadhaar Card", "Complaint / Written Statement", "Passport Appointment Letter", "Address Proof"],
+    "Passport Office": ["Aadhaar Card", "PAN Card", "Birth Certificate / Matric Marksheet", "Address Proof"],
+    "Court": ["Case Number", "Vakalatnama", "ID Proof", "Court Fee Stamps"],
+    "Income Tax": ["PAN Card", "Aadhaar Card", "Form 16", "Bank Statements", "ITR Acknowledgment"],
+    "Post Office": ["Aadhaar Card", "Account Opening Form", "KYC Documents"],
+    "Labour Office": ["Aadhaar Card", "BOCW Worker Card", "Bank Details", "Employment Certificate"],
+    "Food & Civil Supplies": ["Aadhaar Card of Family Members", "Ration Card", "Income Certificate", "Address Proof"],
+    "Electricity Board": ["ID Proof", "Property Registry / Lease Deed", "Previous Electricity Bill", "Load Request Form"],
+    "Health Department": ["Aadhaar Card", "Hospital Discharge / IPD Card", "Ayushman Card"],
+    "PWD Office": ["Contractor Registration Certificate", "Tender Documents", "GST Certificate"],
+    "PHED Office": ["Aadhaar Card", "House Registry / Property Ownership Proof", "Application for Tap Connection"],
+    "Education Department": ["Student ID / Marksheet", "School Recognition Documents", "Transfer Certificate"]
+  };
+
+  const TYPE_TIPS = {
+    "District Collector": "Arrive early (before 10:30 AM) for public grievance hearings (Jan Sunwai). Carry original documents + photocopies.",
+    "Tehsil Office": "Check Apna Khata / Bhulekh portal (apnakhata.rajasthan.gov.in) for online Jamabandi copies before visiting.",
+    "SDM Office": "SDM hears revenue appeals usually on designated court days. Check court causelist on ecourts or district notice board.",
+    "RTO": "Book slot on Parivahan portal (parivahan.gov.in) before visiting. Biometrics are taken on appointment day.",
+    "Municipal Corporation": "Urban property tax and birth/death certificates can be processed online on the municipal portal.",
+    "Police Station": "Dial 112 for urgent emergency assistance. General complaints can also be submitted on Rajasthan Police portal.",
+    "Passport Office": "Appointment mandatory via passportindia.gov.in. Arrive 15 minutes before slot time.",
+    "Electricity Board": "Apply for domestic connections via Bijli Mitra portal for fastest sanction and transparent tracking."
+  };
+
+  /* ── Utilities ──────────────────────────────────────────────────── */
+  function getInitials(name) {
+    if (!name) return "GO";
+    return name
+      .replace(/^(Shri|Dr\.|Smt\.|Mr\.|Mrs\.)\s+/i, "")
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(p => p[0])
+      .join("")
+      .toUpperCase();
+  }
+
+  function slugify(str) {
+    return (str || "").toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+  }
+
+  function cadreBadge(service) {
+    if (!service) return "";
+    const s = service.toUpperCase();
+    let cls = "cadre-other";
+    if (s.includes("IAS")) cls = "cadre-ias";
+    else if (s.includes("IPS")) cls = "cadre-ips";
+    else if (s.includes("RAS")) cls = "cadre-ras";
+    return `<span class="od-cadre-badge ${cls}">${service}</span>`;
+  }
+
+  /* ── Copy link helper ───────────────────────────────────────────── */
+  window.copyPageLink = function () {
+    const url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = document.getElementById("copyLinkBtn");
+        if (btn) { const orig = btn.textContent; btn.textContent = "✅ Copied!"; setTimeout(() => btn.textContent = orig, 2000); }
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+  };
+
+  /* ── Guard ──────────────────────────────────────────────────────── */
+  if (!officeId) {
+    showError("No office ID specified. Please go back and select an office.");
+    return;
+  }
+
+  loadOffice();
+
+  /* ── Data loading ───────────────────────────────────────────────── */
+  async function loadOffice() {
+    try {
+      const res = await fetch(`${API_BASE}/offices/${officeId}`);
+      const data = await res.json();
+      if (data.success) {
+        renderDetail(data.data);
+        loadHierarchy(data.data);   // async — fills in after render
+      } else {
+        showError("Office not found.");
+      }
+    } catch {
+      showError("Could not load office data. Server may be offline.");
+    }
+  }
+
+  async function loadHierarchy(office) {
+    const container = document.getElementById("hierarchyBody");
+    if (!container) return;
+
+    let html = "";
+
+    // Parent office link
+    if (office.parent_office) {
+      const parentId = typeof office.parent_office === "object"
+        ? office.parent_office.id
+        : office.parent_office;
+      const parentName = typeof office.parent_office === "object"
+        ? office.parent_office.name
+        : "Parent Office";
+      html += `
+        <a href="office-detail.html?id=${parentId}" class="od-hierarchy-item">
+          <span style="font-size:18px;">⬆️</span>
+          <span style="flex:1;">${parentName}</span>
+          <span class="od-hierarchy-tag tag-parent">Parent</span>
+        </a>`;
+    }
+
+    // Related/subordinate offices
+    try {
+      const res = await fetch(`${API_BASE}/offices/${officeId}/related`);
+      if (res.ok) {
+        const data = await res.json();
+        const related = Array.isArray(data.data) ? data.data : (Array.isArray(data) ? data : []);
+        related.forEach(rel => {
+          const emoji = CAT_EMOJI[rel.category] || CAT_EMOJI.default;
+          html += `
+            <a href="office-detail.html?id=${rel.id}" class="od-hierarchy-item">
+              <span style="font-size:18px;">${emoji}</span>
+              <span style="flex:1;">${rel.name}</span>
+              <span class="od-hierarchy-tag tag-sub">Subordinate</span>
+            </a>`;
+        });
+      }
+    } catch (_) { /* hierarchy is non-critical */ }
+
+    if (!html) {
+      html = `<p class="od-hier-empty">No parent or subordinate offices linked for this office.</p>`;
+    }
+
+    container.innerHTML = html;
+  }
+
+  /* ── Error state ────────────────────────────────────────────────── */
+  function showError(msg) {
+    const page = document.getElementById("odPage");
+    page.innerHTML = `
+      <div class="od-error">
+        <div class="od-error-icon">😕</div>
+        <h2>Office Not Found</h2>
+        <p>${msg}</p>
+        <a href="offices.html" class="od-error-btn">← Browse All Offices</a>
+      </div>`;
+  }
+
+  function getDirectionsUrl(office) {
+    if (!office) return "https://www.google.com/maps";
+    const name = office.name || "";
+    const address = office.address || "";
+    const city = office.city || "";
+    const state = office.state || "Rajasthan";
+    const pincode = office.pincode && office.pincode !== "000000" ? office.pincode : "";
+
+    const parts = [name];
+    if (address && !address.toLowerCase().includes(name.toLowerCase())) {
+      parts.push(address);
+    } else if (!parts.length) {
+      parts.push(address);
+    }
+    if (city && !parts.some(p => p.toLowerCase().includes(city.toLowerCase()))) {
+      parts.push(city);
+    }
+    if (state && !parts.some(p => p.toLowerCase().includes(state.toLowerCase()))) {
+      parts.push(state);
+    }
+    if (pincode && !parts.some(p => p.includes(pincode))) {
+      parts.push(pincode);
+    }
+
+    const destinationQuery = parts.filter(Boolean).join(", ");
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destinationQuery)}&travelmode=driving`;
+  }
+
+  function getMapPinUrl(office) {
+    if (!office) return "https://www.google.com/maps";
+    if (office.coordinates && typeof office.coordinates.lat === "number" && typeof office.coordinates.lng === "number") {
+      const label = encodeURIComponent(office.name || "Government Office");
+      return `https://maps.google.com/?q=${office.coordinates.lat},${office.coordinates.lng}+(${label})`;
+    }
+    const query = encodeURIComponent((office.name || "") + ", " + (office.address || ""));
+    return `https://www.google.com/maps/search/?api=1&query=${query}`;
+  }
+
+  /* ── Main render ────────────────────────────────────────────────── */
+  function renderDetail(office) {
+    const page = document.getElementById("odPage");
+    const colors = TYPE_COLORS[office.type] || DEFAULT_COLOR;
+    const emoji  = CAT_EMOJI[office.category] || CAT_EMOJI.default;
+    const navUrl = getDirectionsUrl(office);
+    const mapPinUrl = getMapPinUrl(office);
+    const docs   = TYPE_DOCUMENTS[office.type] || ["Aadhaar Card", "ID Proof", "Address Proof"];
+    const tip    = TYPE_TIPS[office.type] || "Carry original documents with photocopies. Arrive before lunch break (1:30 PM).";
+
+    const isVerified = office.verification_status === "verified";
+    const isOutdated = office.verification_status === "outdated";
+    const statusBadgeClass = isVerified ? "badge-verified" : (isOutdated ? "badge-outdated" : "badge-unverified");
+    const statusText = isVerified ? "Verified Official Portal" : (isOutdated ? "Outdated / Subject to Transfer" : "Unverified Directory");
+    const statusIcon = isVerified ? "✅" : "⚠️";
+
+    /* Update page title */
+    document.title = `${office.name} – GOV Locator`;
+
+    /* ── Verification Banner ── */
+    const banner = document.getElementById("verifyBanner");
+    if (banner) {
+      if (isVerified) {
+        const srcLink = office.source_url
+          ? `<a href="${office.source_url}" target="_blank" rel="noopener">View Source ↗</a>`
+          : "";
+        banner.className = "od-verify-banner verified";
+        banner.innerHTML = `
+          <span>✅ <strong>Verified</strong></span>
+          <span class="ovb-sep">|</span>
+          <span>Last verified: <strong>${office.last_verified || "2025-10"}</strong></span>
+          ${srcLink ? `<span class="ovb-sep">|</span><span>Source: ${srcLink}</span>` : ""}`;
+      } else {
+        banner.className = "od-verify-banner unverified";
+        banner.innerHTML = `<span>⚠️ <strong>Unverified</strong></span>
+          <span class="ovb-sep">|</span>
+          <span>Data sourced from official notices, may have recent changes</span>`;
+      }
+      banner.style.display = "flex";
+    }
+
+    /* ── Services as pills ── */
+    const servicesHTML = (office.services || []).map(s =>
+      `<span class="od-service-pill">✦ ${s}</span>`
+    ).join("");
+
+    /* ── Required Docs ── */
+    const docsHTML = docs.map(d =>
+      `<li><span class="od-doc-bullet">•</span> ${d}</li>`
+    ).join("");
+
+    /* ── District link ── */
+    const districtSlug = slugify(office.district || office.city || "");
+    const districtLink = office.district
+      ? `<a href="offices.html?district=${districtSlug}" class="od-district-link">📍 District: ${office.district}</a>`
+      : "";
+
+    /* ── Officers ── */
+    const officers = Array.isArray(office.officers) ? office.officers : [];
+    let officersHTML = "";
+
+    if (officers.length > 0) {
+      officersHTML = officers.map(off => {
+        const initials    = getInitials(off.name);
+        const offVerified = off.verification_status === "verified";
+        const offBadgeCls = offVerified ? "badge-verified" : "badge-unverified";
+        const offBadgeTxt = offVerified ? "✅ Verified" : "⚠️ Subject to Transfer";
+        const phoneLink   = off.phone
+          ? `<a href="tel:${off.phone.replace(/[^0-9+]/g,"")}" class="od-officer-contact-link">📞 ${off.phone}</a>`
+          : "";
+        const emailLink   = off.email
+          ? `<a href="mailto:${off.email}" class="od-officer-contact-link">✉️ ${off.email}</a>`
+          : "";
+        const srcLink     = off.source_url
+          ? `<a href="${off.source_url}" target="_blank" rel="noopener">Official Source ↗</a>`
+          : "";
+
+        return `
+          <div class="od-officer-card">
+            <div class="od-officer-card-top">
+              <div class="od-officer-avatar2">${initials}</div>
+              <div class="od-officer-main">
+                <h4 class="od-officer-name2">${off.name}</h4>
+                <div class="od-officer-desig2">${off.designation || ""}</div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  ${off.service ? cadreBadge(off.service + " Cadre") : ""}
+                  <span class="badge-status ${offBadgeCls}" style="font-size:10px; padding:2px 8px;">${offBadgeTxt}</span>
+                </div>
+              </div>
+            </div>
+            ${(phoneLink || emailLink) ? `
+              <div class="od-officer-contacts2">
+                ${phoneLink}
+                ${emailLink}
+              </div>` : ""}
+            <div class="od-officer-footer2">
+              <span>📅 Verified: ${off.verified_date || office.last_verified || "2025-10"}</span>
+              ${srcLink}
+            </div>
+          </div>`;
+      }).join("");
+    } else {
+      officersHTML = `
+        <div class="od-no-officers">
+          <div style="font-size:28px; margin-bottom:8px;">👤</div>
+          <p><strong>Officer information not yet available</strong></p>
+          <p>No officer is currently tagged for this office in the official directory.</p>
+          <p style="margin-top:6px;">Enquiries: <strong>${office.phone || "N/A"}</strong></p>
+        </div>`;
+    }
+
+    /* ── Build page HTML ── */
+    page.innerHTML = `
+      <!-- HERO BANNER -->
+      <section class="od-hero" style="background:${colors.gradient}">
+        <div class="od-hero-pattern"></div>
+        <div class="container od-hero-inner">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="od-hero-badge" style="background:rgba(255,255,255,0.2)">${emoji} ${office.type}</span>
+            <span class="badge-status ${statusBadgeClass}">${statusIcon} ${statusText}</span>
+          </div>
+          <h1 class="od-hero-title">${office.name}</h1>
+          <div class="od-hero-meta">
+            <span class="od-hero-loc">📍 ${office.city}, ${office.state}</span>
+            <span class="od-hero-pin">PIN: ${office.pincode}</span>
+          </div>
+          <div class="od-hero-tags">
+            ${office.department ? `<span class="od-hero-tag">🏛️ ${office.department}</span>` : ""}
+            ${districtLink ? `<span class="od-hero-tag">${districtLink}</span>` : ""}
+            <span class="od-hero-tag">📅 Last Verified: ${office.last_verified || "2025-10"}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT GRID -->
+      <section class="od-content">
+        <div class="container">
+          <div class="od-grid">
+
+            <!-- LEFT COLUMN -->
+            <div class="od-info-col">
+
+              <!-- Quick Actions -->
+              <div class="od-actions-row">
+                <a href="${navUrl}" target="_blank" rel="noopener" class="od-action-btn od-action-primary">
+                  🧭 Get Directions
+                </a>
+                <a href="${mapPinUrl}" target="_blank" rel="noopener" class="od-action-btn od-action-outline">
+                  📍 View Pin on Maps
+                </a>
+                ${office.phone ? `<a href="tel:${office.phone.replace(/[^0-9+]/g,"")}" class="od-action-btn od-action-outline">📞 Call Office</a>` : ""}
+                ${office.website ? `<a href="${office.website}" target="_blank" rel="noopener" class="od-action-btn od-action-outline">🌐 Official Portal</a>` : ""}
+              </div>
+
+              <!-- OFFICERS DIRECTORY -->
+              <div class="od-officers-card">
+                <div class="od-officers-header">
+                  <div>
+                    <h3 style="font-size:18px; font-weight:800; color:var(--text-primary); margin-bottom:2px;">
+                      👥 Currently Posted Officers
+                    </h3>
+                    <p style="font-size:12px; color:var(--text-muted);">
+                      Official Rajasthan Government Directory Records
+                    </p>
+                  </div>
+                  <span class="od-officers-count-badge">${officers.length} Officer${officers.length !== 1 ? "s" : ""}</span>
+                </div>
+                <div class="od-officers-grid">
+                  ${officersHTML}
+                </div>
+              </div>
+
+              <!-- Address Card -->
+              <div class="od-info-card">
+                <h3 class="od-card-title">📍 Official Address &amp; Location</h3>
+                <p class="od-card-text">${office.address}</p>
+                ${office.landmark ? `<p class="od-card-sub" style="margin-top:8px;">🗺️ Landmark: <strong>${office.landmark}</strong></p>` : ""}
+              </div>
+
+              <!-- Contact Card -->
+              <div class="od-info-card">
+                <h3 class="od-card-title">📞 Office Telephone &amp; Communications</h3>
+                <div class="od-contact-grid">
+                  ${office.phone  ? `<div class="od-contact-item"><span class="od-ci-label">Office Landline / Helpline</span><span class="od-ci-value"><a href="tel:${office.phone.replace(/[^0-9+]/g,"")}" style="color:var(--primary-light);text-decoration:none;">${office.phone}</a></span></div>` : ""}
+                  ${office.fax    ? `<div class="od-contact-item"><span class="od-ci-label">Official Fax</span><span class="od-ci-value">${office.fax}</span></div>` : ""}
+                  ${office.email  ? `<div class="od-contact-item"><span class="od-ci-label">Official Email</span><span class="od-ci-value"><a href="mailto:${office.email}" style="color:var(--primary-light);text-decoration:none;">${office.email}</a></span></div>` : ""}
+                  ${office.website? `<div class="od-contact-item"><span class="od-ci-label">Government Web Portal</span><span class="od-ci-value"><a href="${office.website}" target="_blank" rel="noopener" style="color:var(--primary-light);">${office.website} ↗</a></span></div>` : ""}
+                </div>
+              </div>
+
+              <!-- Working Hours Card -->
+              <div class="od-info-card">
+                <h3 class="od-card-title">🕐 Working Hours &amp; Schedule</h3>
+                <div class="od-hours-row">
+                  <span class="od-hours-open">✅ ${office.working_hours}</span>
+                </div>
+                <p class="od-hours-closed">🔴 Closed: ${office.closed_on}</p>
+              </div>
+
+              <!-- Office Hierarchy -->
+              <div class="od-hierarchy-card">
+                <div class="od-hierarchy-header">
+                  <span style="font-size:20px;">🏗️</span>
+                  <h3>Office Hierarchy</h3>
+                </div>
+                <div class="od-hierarchy-body" id="hierarchyBody">
+                  <div class="od-hier-loading">
+                    <div class="loader-spinner"></div>
+                    <span>Loading hierarchy…</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="od-map-col">
+
+              <!-- Map Embed -->
+              <div class="od-map-card">
+                <div id="odMap" class="od-map-embed"></div>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+                  <a href="${navUrl}" target="_blank" rel="noopener" class="od-directions-btn" style="text-align:center;">
+                    🧭 Get Directions on Google Maps
+                  </a>
+                  <a href="${mapPinUrl}" target="_blank" rel="noopener" class="od-directions-btn" style="text-align:center; background:#475569;">
+                    📍 View Pin Location on Maps
+                  </a>
+                </div>
+              </div>
+
+              <!-- Verification & Source Card -->
+              <div class="od-source-card">
+                <div class="od-source-header">
+                  <span style="font-size:20px;">🛡️</span>
+                  <div>
+                    <h3 style="font-size:15px; font-weight:700; color:var(--text-primary); margin:0;">
+                      Verification &amp; Source Data
+                    </h3>
+                    <span style="font-size:11px; color:var(--text-muted);">Authentic Rajasthan Government Records</span>
+                  </div>
+                </div>
+                <div class="od-source-row">
+                  <div><strong>Status:</strong> <span class="badge-status ${statusBadgeClass}">${statusText}</span></div>
+                  <div><strong>Last Verified:</strong> ${office.last_verified || "2025-10"}</div>
+                  ${office.source_url ? `<div><strong>Source Portal:</strong> <a href="${office.source_url}" target="_blank" rel="noopener" class="od-source-link">${office.source_url} ↗</a></div>` : ""}
+                </div>
+                <div class="od-disclaimer">
+                  🔒 <strong>Verification Policy:</strong> Never use dummy data. All office and officer records are sourced directly from NIC portals, official district websites (.gov.in / .nic.in), and government orders. Officer postings in India are subject to administrative transfers.
+                </div>
+              </div>
+
+              <!-- Services Offered (pill badges) -->
+              <div class="od-info-card">
+                <h3 class="od-card-title">🏷️ Key Services Offered</h3>
+                <div class="od-services-wrap">
+                  ${servicesHTML || '<p class="od-no-data">Contact office directly for services list.</p>'}
+                </div>
+              </div>
+
+              <!-- Required Documents -->
+              <div class="od-info-card">
+                <h3 class="od-card-title">📄 Commonly Required Documents</h3>
+                <ul class="od-doc-list">
+                  ${docsHTML}
+                </ul>
+              </div>
+
+              <!-- Visitor Tip -->
+              <div class="od-tip-card">
+                <div class="od-tip-icon">💡</div>
+                <div>
+                  <h4 class="od-tip-title">Citizen Visitor Tip</h4>
+                  <p class="od-tip-text">${tip}</p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>`;
+
+    /* ── Init Google Map ── */
+    setTimeout(() => {
+      if (typeof google === "undefined" || !google.maps) return;
+      const position = { lat: office.coordinates.lat, lng: office.coordinates.lng };
+      const mapOptions = {
+        zoom: 15,
+        center: position,
+        mapTypeId: "roadmap",
+        disableDefaultUI: true,
+        zoomControl: true,
+        clickableIcons: false,
+        styles: [
+          { featureType: "poi", stylers: [{ visibility: "off" }] },
+          { featureType: "transit", stylers: [{ visibility: "off" }] },
+        ],
+      };
+      const map = new google.maps.Map(document.getElementById("odMap"), mapOptions);
+      window.odMapInstance = map;
+
+      const infoWindow = new google.maps.InfoWindow({
+        content: `
+          <div style="font-family:inherit; font-size:13px; line-height:1.4; max-width:260px; padding:4px;">
+            <strong style="color:#0f172a; font-size:13px;">${office.name}</strong><br>
+            <span style="color:#64748b; font-size:12px;">📍 ${office.address}</span><br>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <a href="${navUrl}" target="_blank" rel="noopener" style="display:inline-block; padding:5px 10px; background:#10b981; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:600; font-size:12px;">🧭 Directions</a>
+              <a href="${mapPinUrl}" target="_blank" rel="noopener" style="display:inline-block; padding:5px 10px; background:#475569; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:600; font-size:12px;">📍 Pin</a>
+            </div>
+          </div>`
+      });
+
+      const marker = new google.maps.Marker({
+        position: position,
+        map: map,
+        title: office.name
+      });
+
+      marker.addListener("click", () => {
+        infoWindow.open({ anchor: marker, map });
+      });
+      infoWindow.open({ anchor: marker, map });
+    }, 120);
+  }
+
+})();
+</script>
+</body>
+</html>

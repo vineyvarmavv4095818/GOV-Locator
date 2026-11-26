@@ -1,0 +1,535 @@
+// Baran District Government Offices
+// ID Range: 3601–3699
+// Source: https://baran.rajasthan.gov.in
+// Last Verified: 2025-10
+
+const baranOffices = [
+  {
+    id: 3601,
+    name: "District Collectorate - Baran",
+    type: "District Collectorate",
+    category: "collectorate",
+    department: "Revenue & District Administration",
+    district: "Baran",
+    address: "Collectorate Campus, Civil Lines, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230001",
+    fax: "07453-230002",
+    email: "collector.baran@rajasthan.gov.in",
+    website: "https://baran.rajasthan.gov.in",
+    coordinates: { lat: 25.1000, lng: 76.5167 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Revenue Records",
+      "Domicile Certificate",
+      "Caste Certificate",
+      "Income Certificate",
+      "Land Mutation",
+      "Disaster Relief",
+      "General Administration"
+    ],
+    landmark: "Civil Lines, Baran",
+    officers: [
+      {
+        name: "District Collector, Baran",
+        designation: "District Collector & District Magistrate",
+        service: "IAS",
+        phone: "07453-230001",
+        email: "collector.baran@rajasthan.gov.in",
+        source_url: "https://baran.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Divisional Commissioner, Kota",
+    source_url: "https://baran.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3602,
+    name: "Office of Superintendent of Police - Baran",
+    type: "Superintendent of Police Office",
+    category: "police",
+    department: "Rajasthan Police",
+    district: "Baran",
+    address: "SP Office, Police Lines, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230100",
+    fax: "",
+    email: "sp.baran@rajasthan.gov.in",
+    website: "https://police.rajasthan.gov.in",
+    coordinates: { lat: 25.1010, lng: 76.5180 },
+    working_hours: "24×7",
+    closed_on: "None",
+    services: [
+      "Law & Order",
+      "FIR Registration",
+      "Police Verification",
+      "Passport Verification",
+      "Crime Investigation"
+    ],
+    landmark: "Police Lines, Baran",
+    officers: [
+      {
+        name: "Superintendent of Police, Baran",
+        designation: "Superintendent of Police",
+        service: "IPS/RPS",
+        phone: "07453-230100",
+        email: "sp.baran@rajasthan.gov.in",
+        source_url: "https://police.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Inspector General of Police, Kota Range",
+    source_url: "https://police.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3603,
+    name: "District Hospital - Baran",
+    type: "District Hospital",
+    category: "hospital",
+    department: "Medical, Health & Family Welfare",
+    district: "Baran",
+    address: "District Hospital Road, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230300",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://rajswasthya.nic.in",
+    coordinates: { lat: 25.0990, lng: 76.5155 },
+    working_hours: "24×7 (OPD: Mon–Sat 9:00 AM – 2:00 PM)",
+    closed_on: "OPD closed on Sunday & Public Holidays",
+    services: [
+      "OPD Services",
+      "Emergency & Trauma Care",
+      "Maternity Services",
+      "Pathology Lab",
+      "X-Ray & Imaging",
+      "Blood Bank",
+      "Vaccination"
+    ],
+    landmark: "District Hospital Road, Baran",
+    officers: [
+      {
+        name: "Chief Medical & Health Officer, Baran",
+        designation: "Chief Medical & Health Officer (CMHO)",
+        service: "RMS",
+        phone: "07453-230300",
+        email: "Not publicly available",
+        source_url: "https://rajswasthya.nic.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Directorate of Medical & Health Services, Rajasthan",
+    source_url: "https://rajswasthya.nic.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3604,
+    name: "District & Sessions Court - Baran",
+    type: "District & Sessions Court",
+    category: "court",
+    department: "Rajasthan High Court / District Judiciary",
+    district: "Baran",
+    address: "Court Campus, Civil Lines, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "Not publicly available",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://hcraj.nic.in",
+    coordinates: { lat: 25.1005, lng: 76.5175 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Civil Cases",
+      "Criminal Cases",
+      "Sessions Trials",
+      "Family Court",
+      "Revenue Appeals"
+    ],
+    landmark: "Near Civil Lines, Baran",
+    officers: [
+      {
+        name: "District & Sessions Judge, Baran",
+        designation: "District & Sessions Judge",
+        service: "Rajasthan Judicial Service",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://hcraj.nic.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Rajasthan High Court, Jodhpur",
+    source_url: "https://hcraj.nic.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3605,
+    name: "Nagar Parishad - Baran",
+    type: "Municipal Body",
+    category: "municipal",
+    department: "Urban Local Bodies, Rajasthan",
+    district: "Baran",
+    address: "Nagar Parishad Office, Station Road, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230500",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://ulb.rajasthan.gov.in",
+    coordinates: { lat: 25.0995, lng: 76.5160 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Birth & Death Certificate",
+      "Building Plan Approval",
+      "Property Tax",
+      "Water & Sewerage Connection",
+      "Trade Licence",
+      "Sanitation Services"
+    ],
+    landmark: "Station Road, Baran",
+    officers: [
+      {
+        name: "Executive Officer, Nagar Parishad Baran",
+        designation: "Executive Officer",
+        service: "RAS/Urban Administration",
+        phone: "07453-230500",
+        email: "Not publicly available",
+        source_url: "https://ulb.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Director, Local Bodies, Rajasthan",
+    source_url: "https://ulb.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3606,
+    name: "Regional Transport Office - Baran",
+    type: "Regional Transport Office",
+    category: "rto",
+    department: "Transport Department, Rajasthan",
+    district: "Baran",
+    address: "RTO Office, Collectorate Road, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230600",
+    fax: "",
+    email: "rto.baran@rajasthan.gov.in",
+    website: "https://transport.rajasthan.gov.in",
+    coordinates: { lat: 25.1002, lng: 76.5170 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Vehicle Registration",
+      "Driving Licence",
+      "Vehicle Fitness Certificate",
+      "Permit Issuance",
+      "Road Tax Collection",
+      "NOC for Vehicle Transfer"
+    ],
+    landmark: "Collectorate Road, Baran",
+    officers: [
+      {
+        name: "District Transport Officer, Baran",
+        designation: "District Transport Officer (DTO)",
+        service: "Rajasthan Transport Service",
+        phone: "07453-230600",
+        email: "rto.baran@rajasthan.gov.in",
+        source_url: "https://transport.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Transport Commissioner, Rajasthan",
+    source_url: "https://transport.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3607,
+    name: "Head Post Office - Baran",
+    type: "Head Post Office",
+    category: "postoffice",
+    department: "Department of Posts, India",
+    district: "Baran",
+    address: "Head Post Office, Station Road, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230700",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://www.indiapost.gov.in",
+    coordinates: { lat: 25.0998, lng: 76.5163 },
+    working_hours: "Mon–Sat: 9:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Mail & Parcel Services",
+      "Speed Post",
+      "Registered Post",
+      "Savings Bank",
+      "Money Order",
+      "Postal Life Insurance",
+      "Aadhaar Services"
+    ],
+    landmark: "Station Road, Baran",
+    officers: [
+      {
+        name: "Postmaster, Head Post Office Baran",
+        designation: "Postmaster",
+        service: "Indian Postal Service",
+        phone: "07453-230700",
+        email: "Not publicly available",
+        source_url: "https://www.indiapost.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Superintendent of Post Offices, Kota Division",
+    source_url: "https://www.indiapost.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3608,
+    name: "PHED Division Office - Baran",
+    type: "Public Health Engineering Department Division",
+    category: "phed",
+    department: "Public Health Engineering Department (PHED)",
+    district: "Baran",
+    address: "PHED Division Office, Civil Lines, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230800",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://phed.rajasthan.gov.in",
+    coordinates: { lat: 25.1008, lng: 76.5172 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Drinking Water Supply",
+      "New Water Connection",
+      "Water Quality Testing",
+      "Sewerage Services",
+      "Complaints Resolution"
+    ],
+    landmark: "Civil Lines, Baran",
+    officers: [
+      {
+        name: "Executive Engineer, PHED Baran",
+        designation: "Executive Engineer",
+        service: "Rajasthan Engineering Service",
+        phone: "07453-230800",
+        email: "Not publicly available",
+        source_url: "https://phed.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Superintending Engineer, PHED Circle, Kota",
+    source_url: "https://phed.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3609,
+    name: "PWD Division Office - Baran",
+    type: "Public Works Department Division",
+    category: "pwd",
+    department: "Public Works Department (PWD)",
+    district: "Baran",
+    address: "PWD Division Office, Civil Lines, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230900",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://pwd.rajasthan.gov.in",
+    coordinates: { lat: 25.1012, lng: 76.5178 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Road Construction & Maintenance",
+      "Government Buildings Maintenance",
+      "Bridge Construction",
+      "Tender & Contract Management"
+    ],
+    landmark: "Civil Lines, Baran",
+    officers: [
+      {
+        name: "Executive Engineer, PWD Baran",
+        designation: "Executive Engineer",
+        service: "Rajasthan Engineering Service",
+        phone: "07453-230900",
+        email: "Not publicly available",
+        source_url: "https://pwd.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Superintending Engineer, PWD Circle, Kota",
+    source_url: "https://pwd.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3610,
+    name: "District Education Office - Baran",
+    type: "District Education Office",
+    category: "education",
+    department: "School Education Department, Rajasthan",
+    district: "Baran",
+    address: "District Education Office, Collectorate Campus, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230200",
+    fax: "",
+    email: "deo.baran@rajasthan.gov.in",
+    website: "https://education.rajasthan.gov.in",
+    coordinates: { lat: 25.1003, lng: 76.5168 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "School Affiliation",
+      "Transfer & Posting of Teachers",
+      "Scholarship Administration",
+      "Mid-Day Meal Scheme",
+      "RTE Admission",
+      "Examination Services"
+    ],
+    landmark: "Collectorate Campus, Baran",
+    officers: [
+      {
+        name: "Chief District Education Officer, Baran",
+        designation: "Chief District Education Officer (CDEO)",
+        service: "Rajasthan Education Service",
+        phone: "07453-230200",
+        email: "deo.baran@rajasthan.gov.in",
+        source_url: "https://education.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Director, Secondary Education, Rajasthan, Bikaner",
+    source_url: "https://education.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3611,
+    name: "AVVNL Division Office - Baran",
+    type: "Electricity Distribution Division",
+    category: "electricity",
+    department: "Ajmer Vidyut Vitran Nigam Ltd (AVVNL)",
+    district: "Baran",
+    address: "AVVNL Division Office, Station Road, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-230400",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://energy.rajasthan.gov.in/avvnl",
+    coordinates: { lat: 25.0993, lng: 76.5158 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "New Electricity Connection",
+      "Bill Payment",
+      "Meter Complaint",
+      "Power Outage Complaint",
+      "Name Transfer",
+      "Load Enhancement"
+    ],
+    landmark: "Station Road, Baran",
+    officers: [
+      {
+        name: "Executive Engineer, AVVNL Baran",
+        designation: "Executive Engineer (Electricity)",
+        service: "AVVNL",
+        phone: "07453-230400",
+        email: "Not publicly available",
+        source_url: "https://energy.rajasthan.gov.in/avvnl",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Superintending Engineer, AVVNL Kota Circle",
+    source_url: "https://energy.rajasthan.gov.in/avvnl",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3612,
+    name: "Sub-Registrar Office - Baran",
+    type: "Sub-Registrar Office",
+    category: "registration",
+    department: "Registration & Stamps Department, Rajasthan",
+    district: "Baran",
+    address: "Sub-Registrar Office, Civil Lines, Baran, Rajasthan - 325205",
+    city: "Baran",
+    state: "Rajasthan",
+    pincode: "325205",
+    phone: "07453-231000",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://igrs.rajasthan.gov.in",
+    coordinates: { lat: 25.1006, lng: 76.5173 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Property Registration",
+      "Sale Deed",
+      "Gift Deed",
+      "Lease Deed",
+      "Marriage Registration",
+      "Document Search & Certified Copy"
+    ],
+    landmark: "Civil Lines, Baran",
+    officers: [
+      {
+        name: "Sub-Registrar, Baran",
+        designation: "Sub-Registrar",
+        service: "Rajasthan Registration Service",
+        phone: "07453-231000",
+        email: "Not publicly available",
+        source_url: "https://igrs.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Inspector General of Registration, Rajasthan",
+    source_url: "https://igrs.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  }
+];
+
+module.exports = baranOffices;

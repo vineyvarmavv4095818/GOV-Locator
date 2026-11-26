@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{var t=localStorage.getItem('gov-locator-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajasthan Districts – GOV Locator</title>
+  <meta name="description" content="Browse all 41 Rajasthan districts and find government offices and posted officers for each district." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <style>
+    /* ── Districts Page Specific Styles ── */
+    .dist-hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5f8a 50%, #1a4a7a 100%);
+      color: #fff;
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .dist-hero-inner { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .dist-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px; padding: 6px 16px; font-size: 13px;
+      font-weight: 600; letter-spacing: .5px; margin-bottom: 20px;
+    }
+    .dist-hero h1 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(28px, 5vw, 48px); font-weight: 800;
+      margin: 0 0 14px; line-height: 1.15;
+    }
+    .dist-hero p {
+      font-size: 16px; opacity: .85; margin: 0 0 32px; line-height: 1.6;
+    }
+    .dist-stats-row {
+      display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .dist-stat-box {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px; padding: 16px 28px; text-align: center;
+      min-width: 120px;
+    }
+    .dist-stat-num {
+      font-size: 32px; font-weight: 800;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .dist-stat-label { font-size: 12px; opacity: .75; margin-top: 2px; font-weight: 500; }
+
+    /* ── Search Bar ── */
+    .dist-search-section { padding: 32px 0 8px; }
+    .dist-search-wrap {
+      max-width: 540px; margin: 0 auto; position: relative; padding: 0 20px;
+    }
+    .dist-search-icon {
+      position: absolute; left: 36px; top: 50%; transform: translateY(-50%);
+      font-size: 18px; pointer-events: none;
+    }
+    .dist-search-input {
+      width: 100%; padding: 14px 18px 14px 46px;
+      border: 2px solid var(--border); border-radius: 12px;
+      font-size: 15px; font-family: inherit;
+      background: var(--card-bg); color: var(--text-primary);
+      transition: border-color .2s;
+      box-sizing: border-box;
+    }
+    .dist-search-input:focus { outline: none; border-color: #4f5bed; }
+
+    /* ── District Grid ── */
+    .dist-grid-section { padding: 24px 0 64px; }
+    .dist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .dist-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0;
+      overflow: hidden;
+      transition: transform .18s, box-shadow .18s;
+      display: flex; flex-direction: column;
+    }
+    .dist-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.10); }
+    .dist-card-header {
+      padding: 20px 20px 16px;
+      background: linear-gradient(135deg, #eef0ff 0%, #e8eaff 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px;
+    }
+    [data-theme="dark"] .dist-card-header {
+      background: linear-gradient(135deg, #1e2040 0%, #252850 100%);
+    }
+    .dist-card-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: #4f5bed; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; flex-shrink: 0;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .dist-card-name {
+      font-size: 17px; font-weight: 700;
+      font-family: 'Times New Roman', Times, serif;
+      color: var(--text-primary); margin: 0;
+    }
+    .dist-card-state { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .dist-card-body { padding: 16px 20px 12px; flex: 1; }
+    .dist-card-meta {
+      display: flex; gap: 16px; margin-bottom: 14px;
+    }
+    .dist-meta-item {
+      display: flex; flex-direction: column; align-items: center;
+      background: var(--bg-secondary, #f5f6fa); border-radius: 10px;
+      padding: 10px 14px; flex: 1; text-align: center;
+    }
+    [data-theme="dark"] .dist-meta-item { background: rgba(255,255,255,0.05); }
+    .dist-meta-num {
+      font-size: 20px; font-weight: 800; color: #4f5bed;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .dist-meta-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 500; }
+    .dist-card-footer { padding: 0 20px 18px; }
+    .dist-view-btn {
+      display: block; width: 100%; text-align: center;
+      background: #4f5bed; color: #fff;
+      padding: 10px 0; border-radius: 10px;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: background .18s, transform .12s;
+      box-sizing: border-box;
+    }
+    .dist-view-btn:hover { background: #3a45d0; transform: scale(1.01); }
+
+    /* ── Loading Spinner ── */
+    .dist-loading {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 80px 20px; gap: 16px;
+      color: var(--text-muted); font-size: 15px; grid-column: 1 / -1;
+    }
+    .loader-spinner {
+      width: 36px; height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: #4f5bed;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    .loader-spinner.large { width: 48px; height: 48px; border-width: 4px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── No Results ── */
+    .dist-no-results {
+      grid-column: 1 / -1; text-align: center;
+      padding: 64px 20px; color: var(--text-muted);
+    }
+    .dist-no-results .no-icon { font-size: 48px; margin-bottom: 14px; }
+    .dist-no-results h3 { font-size: 20px; color: var(--text-primary); margin-bottom: 8px; }
+    .dist-no-results p { font-size: 14px; }
+
+    /* ── Results count ── */
+    .dist-results-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+    }
+    .dist-results-count { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-mark">G</span>
+      <span class="brand-text">GOV Locator</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="offices.html" class="nav-link">Offices</a>
+      <a href="districts.html" class="nav-link active">Districts</a>
+      <a href="map.html" class="nav-link">Map</a>
+      <a href="about.html" class="nav-link">About</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+      <span class="tt-icon" id="themeIcon">☀️</span>
+    </button>
+    <a href="login.html" class="nav-cta" data-auth-cta>Sign in</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html" onclick="closeMobile()">Home</a>
+    <a href="offices.html" onclick="closeMobile()">Offices</a>
+    <a href="districts.html" onclick="closeMobile()">Districts</a>
+    <a href="map.html" onclick="closeMobile()">Map</a>
+    <a href="about.html" onclick="closeMobile()">About</a>
+    <a href="login.html" onclick="closeMobile()" data-auth-mobile>Sign in</a>
+  </div>
+</header>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="dist-hero">
+  <div class="dist-hero-inner">
+    <div class="dist-hero-badge">
+      <span>🗺️</span> Rajasthan Districts
+    </div>
+    <h1>All Rajasthan Districts</h1>
+    <p>Explore government offices and posted officers across all 41 districts of Rajasthan. Click any district to view its offices and officials.</p>
+    <div class="dist-stats-row">
+      <div class="dist-stat-box">
+        <div class="dist-stat-num" id="statDistricts">41</div>
+        <div class="dist-stat-label">Districts</div>
+      </div>
+      <div class="dist-stat-box">
+        <div class="dist-stat-num" id="statOffices">—</div>
+        <div class="dist-stat-label">Total Offices</div>
+      </div>
+      <div class="dist-stat-box">
+        <div class="dist-stat-num" id="statOfficers">—</div>
+        <div class="dist-stat-label">Total Officers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ SEARCH ════════════════ -->
+<section class="dist-search-section">
+  <div class="dist-search-wrap">
+    <span class="dist-search-icon">🔍</span>
+    <input
+      type="text"
+      id="districtSearch"
+      class="dist-search-input"
+      placeholder="Search district by name…"
+      autocomplete="off"
+      aria-label="Search districts"
+    />
+  </div>
+</section>
+
+<!-- ════════════════ DISTRICT GRID ════════════════ -->
+<section class="dist-grid-section">
+  <div class="container">
+    <div class="dist-results-bar">
+      <span class="dist-results-count" id="distResultsCount"></span>
+    </div>
+    <div class="dist-grid" id="distGrid">
+      <div class="dist-loading" id="distLoading">
+        <div class="loader-spinner large"></div>
+        <p>Loading districts…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">🏛️ GOV<span>Locator</span></div>
+        <p>A Digital India initiative to help citizens find government offices and currently posted officers quickly and easily.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="offices.html">Browse Offices</a>
+        <a href="districts.html">All Districts</a>
+        <a href="map.html">Map View</a>
+        <a href="about.html">About</a>
+        <a href="suggest.html">Suggest Office</a>
+      </div>
+      <div class="footer-links">
+        <h4>Rajasthan Districts</h4>
+        <a href="offices.html?district=jaipur">Jaipur Offices</a>
+        <a href="offices.html?district=jodhpur">Jodhpur Offices</a>
+        <a href="offices.html?district=udaipur">Udaipur Offices</a>
+        <a href="offices.html?district=kota">Kota Offices</a>
+        <a href="offices.html?district=ajmer">Ajmer Offices</a>
+        <a href="offices.html?district=bikaner">Bikaner Offices</a>
+        <a href="districts.html">All 41 Districts →</a>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <a href="https://rajasthan.gov.in" target="_blank" rel="noopener">Rajasthan.gov.in</a>
+        <a href="https://jaipur.rajasthan.gov.in" target="_blank" rel="noopener">Jaipur District Portal</a>
+        <a href="https://ajmer.rajasthan.gov.in" target="_blank" rel="noopener">Ajmer District Portal</a>
+        <a href="https://police.rajasthan.gov.in" target="_blank" rel="noopener">Rajasthan Police</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GOV Locator &middot; Genuine Government Directories for Rajasthan</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+/* =============================================================================
+   DISTRICTS PAGE — Load districts from API, render cards, filter by search
+   ============================================================================= */
+(function () {
+  "use strict";
+
+  const API_BASE = "/api";
+
+  // Fallback list of all 41 Rajasthan districts (slug → display name)
+  const DISTRICTS_FALLBACK = [
+    { name: "Ajmer",             slug: "ajmer" },
+    { name: "Alwar",             slug: "alwar" },
+    { name: "Balotra",           slug: "balotra" },
+    { name: "Banswara",          slug: "banswara" },
+    { name: "Baran",             slug: "baran" },
+    { name: "Barmer",            slug: "barmer" },
+    { name: "Beawar",            slug: "beawar" },
+    { name: "Bharatpur",         slug: "bharatpur" },
+    { name: "Bhilwara",          slug: "bhilwara" },
+    { name: "Bikaner",           slug: "bikaner" },
+    { name: "Bundi",             slug: "bundi" },
+    { name: "Chittorgarh",       slug: "chittorgarh" },
+    { name: "Churu",             slug: "churu" },
+    { name: "Dausa",             slug: "dausa" },
+    { name: "Deeg",              slug: "deeg" },
+    { name: "Dholpur",           slug: "dholpur" },
+    { name: "Didwana-Kuchaman",  slug: "didwana-kuchaman" },
+    { name: "Dungarpur",         slug: "dungarpur" },
+    { name: "Hanumangarh",       slug: "hanumangarh" },
+    { name: "Jaipur",            slug: "jaipur" },
+    { name: "Jaisalmer",         slug: "jaisalmer" },
+    { name: "Jhunjhunu",         slug: "jhunjhunu" },
+    { name: "Jodhpur",           slug: "jodhpur" },
+    { name: "Karauli",           slug: "karauli" },
+    { name: "Khairthal-Tijara",  slug: "khairthal-tijara" },
+    { name: "Kota",              slug: "kota" },
+    { name: "Kotputli-Behror",   slug: "kotputli-behror" },
+    { name: "Nagaur",            slug: "nagaur" },
+    { name: "Pali",              slug: "pali" },
+    { name: "Phalodi",           slug: "phalodi" },
+    { name: "Pratapgarh",        slug: "pratapgarh" },
+    { name: "Rajsamand",         slug: "rajsamand" },
+    { name: "Salumbar",          slug: "salumbar" },
+    { name: "Sanchore",          slug: "sanchore" },
+    { name: "Sawai Madhopur",    slug: "sawai-madhopur" },
+    { name: "Shahpura",          slug: "shahpura" },
+    { name: "Sikar",             slug: "sikar" },
+    { name: "Sirohi",            slug: "sirohi" },
+    { name: "Sri Ganganagar",    slug: "sri-ganganagar" },
+    { name: "Tonk",              slug: "tonk" },
+    { name: "Udaipur",           slug: "udaipur" }
+  ];
+
+  let allDistricts = [];
+
+  const grid          = document.getElementById("distGrid");
+  const loading       = document.getElementById("distLoading");
+  const searchInput   = document.getElementById("districtSearch");
+  const resultsCount  = document.getElementById("distResultsCount");
+  const statOffices   = document.getElementById("statOffices");
+  const statOfficers  = document.getElementById("statOfficers");
+  const statDistricts = document.getElementById("statDistricts");
+
+  // Slugify helper (for fallback)
+  function slugify(name) {
+    return name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+  }
+
+  // Get initials from district name
+  function getInitials(name) {
+    return name.split(/[\s-]+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase() || "D";
+  }
+
+  // Load from API, fall back to static list
+  async function loadDistricts() {
+    let apiData = null;
+    try {
+      const res = await fetch(`${API_BASE}/districts`);
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data)) {
+          apiData = json.data;
+        }
+      }
+    } catch (_) { /* network error — use fallback */ }
+
+    if (apiData && apiData.length > 0) {
+      allDistricts = apiData.map(d => ({
+        name:     d.name || d.district || d.title,
+        slug:     d.slug || slugify(d.name || d.district || ""),
+        offices:  d.office_count  || d.offices  || 0,
+        officers: d.officer_count || d.officers || 0,
+      }));
+
+      // Update summary stats
+      const totalOffices  = allDistricts.reduce((s, d) => s + (d.offices || 0), 0);
+      const totalOfficers = allDistricts.reduce((s, d) => s + (d.officers || 0), 0);
+      if (statOffices)   statOffices.textContent  = totalOffices  || "—";
+      if (statOfficers)  statOfficers.textContent = totalOfficers || "—";
+      if (statDistricts) statDistricts.textContent = allDistricts.length;
+    } else {
+      // Use fallback list — no counts available
+      allDistricts = DISTRICTS_FALLBACK.map(d => ({ ...d, offices: 0, officers: 0 }));
+      if (statOffices)  statOffices.textContent  = "—";
+      if (statOfficers) statOfficers.textContent = "—";
+    }
+
+    renderCards(allDistricts);
+  }
+
+  function renderCards(districts) {
+    if (loading) loading.style.display = "none";
+    grid.innerHTML = "";
+
+    if (!districts.length) {
+      grid.innerHTML = `
+        <div class="dist-no-results">
+          <div class="no-icon">🔍</div>
+          <h3>No districts found</h3>
+          <p>Try a different search term.</p>
+        </div>`;
+      resultsCount.textContent = "No results";
+      return;
+    }
+
+    resultsCount.textContent = `Showing ${districts.length} district${districts.length !== 1 ? "s" : ""}`;
+
+    districts.forEach(d => {
+      const initials = getInitials(d.name);
+      const officeText  = d.offices  ? `${d.offices}`  : "—";
+      const officerText = d.officers ? `${d.officers}` : "—";
+
+      const card = document.createElement("div");
+      card.className = "dist-card";
+      card.innerHTML = `
+        <div class="dist-card-header">
+          <div class="dist-card-icon">${initials}</div>
+          <div>
+            <div class="dist-card-name">${d.name}</div>
+            <div class="dist-card-state">Rajasthan, India</div>
+          </div>
+        </div>
+        <div class="dist-card-body">
+          <div class="dist-card-meta">
+            <div class="dist-meta-item">
+              <span class="dist-meta-num">${officeText}</span>
+              <span class="dist-meta-label">Offices</span>
+            </div>
+            <div class="dist-meta-item">
+              <span class="dist-meta-num">${officerText}</span>
+              <span class="dist-meta-label">Officers</span>
+            </div>
+          </div>
+        </div>
+        <div class="dist-card-footer">
+          <a href="offices.html?district=${encodeURIComponent(d.slug)}" class="dist-view-btn">
+            View Offices →
+          </a>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  // Search / filter
+  function filterDistricts() {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      renderCards(allDistricts);
+      return;
+    }
+    const filtered = allDistricts.filter(d =>
+      d.name.toLowerCase().includes(q)
+    );
+    renderCards(filtered);
+  }
+
+  searchInput.addEventListener("input", debounce(filterDistricts, 200));
+
+  function debounce(fn, delay) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), delay);
+    };
+  }
+
+  // Boot
+  loadDistricts();
+})();
+</script>
+</body>
+</html>

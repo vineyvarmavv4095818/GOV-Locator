@@ -1,0 +1,625 @@
+// Kotputli-Behror District Government Offices
+// New district carved from Jaipur Rural in 2023
+// Source: kotputli.rajasthan.gov.in | jaipur.rajasthan.gov.in
+// Last verified: 2025-10
+
+const kotputlibehrorOffices = [
+  {
+    id: 4501,
+    name: "District Collectorate - Kotputli-Behror",
+    type: "District Collectorate",
+    category: "collectorate",
+    department: "Revenue & General Administration",
+    district: "Kotputli-Behror",
+    address: "Collectorate Campus, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "01421-220200",
+    fax: "01421-220201",
+    email: "collector.kotputli@rajasthan.gov.in",
+    website: "https://kotputli.rajasthan.gov.in",
+    coordinates: { lat: 27.7060, lng: 76.1980 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Revenue Administration",
+      "Certificate Issuance (Domicile, Caste, Income)",
+      "Land Records Management",
+      "Disaster Management",
+      "Law & Order Coordination",
+      "Public Grievance Redressal"
+    ],
+    landmark: "Near Bus Stand, Kotputli",
+    officers: [
+      {
+        name: "District Collector, Kotputli-Behror",
+        designation: "District Collector & District Magistrate",
+        service: "IAS",
+        phone: "01421-220200",
+        email: "collector.kotputli@rajasthan.gov.in",
+        source_url: "https://kotputli.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      },
+      {
+        name: "Additional District Collector, Kotputli-Behror",
+        designation: "Additional District Collector",
+        service: "RAS",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://kotputli.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: null,
+    source_url: "https://kotputli.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4502,
+    name: "Office of Superintendent of Police - Kotputli-Behror",
+    type: "Superintendent of Police Office",
+    category: "police",
+    department: "Rajasthan Police",
+    district: "Kotputli-Behror",
+    address: "SP Office Campus, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "01421-220100",
+    fax: "Not publicly available",
+    email: "sp.kotputli@rajasthan.gov.in",
+    website: "https://police.rajasthan.gov.in",
+    coordinates: { lat: 27.7075, lng: 76.1965 },
+    working_hours: "24 Hours",
+    closed_on: "No Holiday",
+    services: [
+      "Law & Order Maintenance",
+      "FIR Registration",
+      "Police Verification",
+      "Crime Investigation",
+      "Traffic Management"
+    ],
+    landmark: "Near Collectorate, Kotputli",
+    officers: [
+      {
+        name: "Superintendent of Police, Kotputli-Behror",
+        designation: "Superintendent of Police",
+        service: "IPS/RPS",
+        phone: "01421-220100",
+        email: "sp.kotputli@rajasthan.gov.in",
+        source_url: "https://police.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: null,
+    source_url: "https://police.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4503,
+    name: "Chief Medical & Health Officer Office - Kotputli-Behror",
+    type: "Chief Medical & Health Officer",
+    category: "health",
+    department: "Medical Health & Family Welfare",
+    district: "Kotputli-Behror",
+    address: "CMO Office, District Hospital Campus, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "01421-220300",
+    fax: "Not publicly available",
+    email: "cmho.kotputli@rajasthan.gov.in",
+    website: "https://rajswasthya.nic.in",
+    coordinates: { lat: 27.7048, lng: 76.1992 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Public Health Administration",
+      "District Hospital Oversight",
+      "Immunisation Programs",
+      "Mother & Child Health",
+      "Disease Surveillance"
+    ],
+    landmark: "Near District Hospital, Kotputli",
+    officers: [
+      {
+        name: "Chief Medical & Health Officer, Kotputli-Behror",
+        designation: "Chief Medical & Health Officer (CMHO)",
+        service: "RMS",
+        phone: "01421-220300",
+        email: "cmho.kotputli@rajasthan.gov.in",
+        source_url: "https://rajswasthya.nic.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "District Collectorate - Kotputli-Behror",
+    source_url: "https://rajswasthya.nic.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4504,
+    name: "District Hospital - Kotputli",
+    type: "District Hospital",
+    category: "hospital",
+    department: "Medical Health & Family Welfare",
+    district: "Kotputli-Behror",
+    address: "District Hospital, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "01421-220350",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://rajswasthya.nic.in",
+    coordinates: { lat: 27.7045, lng: 76.1996 },
+    working_hours: "24 Hours (Emergency); OPD: 8:00 AM – 2:00 PM",
+    closed_on: "Emergency services 24x7",
+    services: [
+      "OPD Consultation",
+      "Emergency Services",
+      "Surgical Services",
+      "Maternity & Child Care",
+      "Pathology & Radiology",
+      "Ambulance Services"
+    ],
+    landmark: "Kotputli Main Road",
+    officers: [
+      {
+        name: "Chief Medical Officer, District Hospital Kotputli",
+        designation: "Chief Medical Officer / PMO",
+        service: "RMS",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://rajswasthya.nic.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Chief Medical & Health Officer Office - Kotputli-Behror",
+    source_url: "https://rajswasthya.nic.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4505,
+    name: "District Court (Sessions Court) - Kotputli-Behror",
+    type: "District & Sessions Court",
+    category: "court",
+    department: "Rajasthan Judiciary",
+    district: "Kotputli-Behror",
+    address: "District Court Complex, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "Not publicly available",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://hcraj.nic.in",
+    coordinates: { lat: 27.7065, lng: 76.1972 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Court Holidays",
+    services: [
+      "Civil & Criminal Adjudication",
+      "Sessions Cases",
+      "Bail Applications",
+      "Legal Aid Services",
+      "Court Record Services"
+    ],
+    landmark: "Court Complex, Kotputli",
+    officers: [
+      {
+        name: "District & Sessions Judge, Kotputli-Behror",
+        designation: "District & Sessions Judge",
+        service: "Rajasthan Judicial Service",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://hcraj.nic.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: null,
+    source_url: "https://hcraj.nic.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4506,
+    name: "Nagar Palika - Kotputli",
+    type: "Municipal Council",
+    category: "municipal",
+    department: "Urban Local Bodies",
+    district: "Kotputli-Behror",
+    address: "Nagar Palika Office, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "01421-220400",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://urban.rajasthan.gov.in",
+    coordinates: { lat: 27.7055, lng: 76.1985 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Property Tax Collection",
+      "Birth & Death Certificate",
+      "Building Plan Approval",
+      "Sanitation & Solid Waste Management",
+      "Street Light Maintenance",
+      "Trade Licence"
+    ],
+    landmark: "Town Centre, Kotputli",
+    officers: [
+      {
+        name: "Executive Officer, Nagar Palika Kotputli",
+        designation: "Executive Officer",
+        service: "RAS/Municipal Service",
+        phone: "01421-220400",
+        email: "Not publicly available",
+        source_url: "https://urban.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "District Collectorate - Kotputli-Behror",
+    source_url: "https://urban.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4507,
+    name: "Regional Transport Office - Kotputli-Behror",
+    type: "Regional Transport Office",
+    category: "rto",
+    department: "Transport Department, Rajasthan",
+    district: "Kotputli-Behror",
+    address: "RTO Office, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "Not publicly available",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://transport.rajasthan.gov.in",
+    coordinates: { lat: 27.7070, lng: 76.1975 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Vehicle Registration",
+      "Driving Licence",
+      "Fitness Certificate",
+      "Permit Issuance",
+      "Tax Collection"
+    ],
+    landmark: "Near Bus Stand, Kotputli",
+    officers: [
+      {
+        name: "Regional Transport Officer, Kotputli-Behror",
+        designation: "Regional Transport Officer",
+        service: "Transport Department",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://transport.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "District Collectorate - Kotputli-Behror",
+    source_url: "https://transport.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4508,
+    name: "Head Post Office - Kotputli",
+    type: "Head Post Office",
+    category: "postoffice",
+    department: "India Post – Rajasthan Circle",
+    district: "Kotputli-Behror",
+    address: "Head Post Office, Main Market, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "Not publicly available",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://www.indiapost.gov.in",
+    coordinates: { lat: 27.7058, lng: 76.1982 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Postal Services",
+      "Speed Post & Parcel",
+      "Money Order",
+      "Savings Bank",
+      "PLI / RPLI",
+      "Passport Application Acceptance"
+    ],
+    landmark: "Main Market, Kotputli",
+    officers: [
+      {
+        name: "Postmaster, Head Post Office Kotputli",
+        designation: "Postmaster",
+        service: "India Post",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://www.indiapost.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: null,
+    source_url: "https://www.indiapost.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4509,
+    name: "JVVNL Division Office - Kotputli",
+    type: "Electricity Division Office",
+    category: "electricity",
+    department: "Jaipur Vidyut Vitran Nigam Ltd (JVVNL)",
+    district: "Kotputli-Behror",
+    address: "JVVNL Division Office, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "01421-220500",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://energy.rajasthan.gov.in/jvvnl",
+    coordinates: { lat: 27.7052, lng: 76.1978 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "New Electricity Connection",
+      "Bill Payment",
+      "Meter Complaint",
+      "Transformer Fault",
+      "Load Enhancement",
+      "Consumer Grievance"
+    ],
+    landmark: "Near Bus Stand, Kotputli",
+    officers: [
+      {
+        name: "Assistant Engineer / Junior Engineer, JVVNL Kotputli",
+        designation: "Assistant Engineer",
+        service: "JVVNL",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://energy.rajasthan.gov.in/jvvnl",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: null,
+    source_url: "https://energy.rajasthan.gov.in/jvvnl",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4510,
+    name: "District Education Officer (Secondary) - Kotputli-Behror",
+    type: "District Education Office",
+    category: "education",
+    department: "Secondary Education, Rajasthan",
+    district: "Kotputli-Behror",
+    address: "DEO Office, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "Not publicly available",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://education.rajasthan.gov.in",
+    coordinates: { lat: 27.7062, lng: 76.1988 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Secondary School Administration",
+      "Teacher Transfers & Postings",
+      "Scholarship Disbursal",
+      "Board Examination Coordination",
+      "School Inspection"
+    ],
+    landmark: "Near Collectorate, Kotputli",
+    officers: [
+      {
+        name: "District Education Officer (Secondary), Kotputli-Behror",
+        designation: "District Education Officer (Secondary)",
+        service: "Education Department",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://education.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "District Collectorate - Kotputli-Behror",
+    source_url: "https://education.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4511,
+    name: "PWD Division Office - Kotputli",
+    type: "PWD Division Office",
+    category: "pwd",
+    department: "Public Works Department, Rajasthan",
+    district: "Kotputli-Behror",
+    address: "PWD Division Office, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "Not publicly available",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://pwd.rajasthan.gov.in",
+    coordinates: { lat: 27.7068, lng: 76.1970 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Road Construction & Maintenance",
+      "Government Building Maintenance",
+      "Bridge Construction",
+      "Tender & Contract Management"
+    ],
+    landmark: "Near Collectorate Campus, Kotputli",
+    officers: [
+      {
+        name: "Executive Engineer, PWD Kotputli",
+        designation: "Executive Engineer",
+        service: "PWD",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://pwd.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: null,
+    source_url: "https://pwd.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4512,
+    name: "Sub-Registrar Office - Kotputli",
+    type: "Sub-Registrar Office",
+    category: "registration",
+    department: "Stamps & Registration Department, Rajasthan",
+    district: "Kotputli-Behror",
+    address: "Sub-Registrar Office, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "Not publicly available",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://igrs.rajasthan.gov.in",
+    coordinates: { lat: 27.7050, lng: 76.1990 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Property Registration",
+      "Stamp Duty Collection",
+      "Deed Registration",
+      "Marriage Registration",
+      "Certified Copy Issuance"
+    ],
+    landmark: "Near Tehsil Office, Kotputli",
+    officers: [
+      {
+        name: "Sub-Registrar, Kotputli",
+        designation: "Sub-Registrar",
+        service: "Stamps & Registration",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://igrs.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "District Collectorate - Kotputli-Behror",
+    source_url: "https://igrs.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4513,
+    name: "PHED Division Office - Kotputli",
+    type: "PHED Division Office",
+    category: "phed",
+    department: "Public Health Engineering Department, Rajasthan",
+    district: "Kotputli-Behror",
+    address: "PHED Division Office, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "Not publicly available",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://phed.rajasthan.gov.in",
+    coordinates: { lat: 27.7057, lng: 76.1983 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Drinking Water Supply",
+      "Water Connection",
+      "Pipeline Maintenance",
+      "Fluoride Removal Plant",
+      "Rural Water Scheme"
+    ],
+    landmark: "Near Collectorate, Kotputli",
+    officers: [
+      {
+        name: "Executive Engineer, PHED Kotputli",
+        designation: "Executive Engineer",
+        service: "PHED",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://phed.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: null,
+    source_url: "https://phed.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 4514,
+    name: "Food & Civil Supplies Department - Kotputli-Behror",
+    type: "Food & Civil Supplies Office",
+    category: "food_supply",
+    department: "Food & Civil Supplies, Rajasthan",
+    district: "Kotputli-Behror",
+    address: "Food & Civil Supplies Office, Kotputli, Rajasthan - 303108",
+    city: "Kotputli",
+    state: "Rajasthan",
+    pincode: "303108",
+    phone: "Not publicly available",
+    fax: "Not publicly available",
+    email: "Not publicly available",
+    website: "https://food.rajasthan.gov.in",
+    coordinates: { lat: 27.7063, lng: 76.1977 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Ration Card Services",
+      "PDS Grain Distribution",
+      "Fair Price Shop Licensing",
+      "Kerosene Allocation",
+      "Consumer Protection"
+    ],
+    landmark: "Near Collectorate, Kotputli",
+    officers: [
+      {
+        name: "District Supply Officer, Kotputli-Behror",
+        designation: "District Supply Officer",
+        service: "Food & Civil Supplies",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://food.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "District Collectorate - Kotputli-Behror",
+    source_url: "https://food.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  }
+];
+
+module.exports = kotputlibehrorOffices;

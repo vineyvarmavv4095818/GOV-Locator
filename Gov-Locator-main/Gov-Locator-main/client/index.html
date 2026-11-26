@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{var t=localStorage.getItem('gov-locator-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOV Locator – Find Government Offices Near You</title>
+  <meta name="description" content="Easily find government offices near you – District Collector, RTO, Municipal Corporation, Tehsil, Passport Office and more." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80' font-family='serif'>G</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="home-page">
+
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-mark">G</span>
+      <span class="brand-text">GOV Locator</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="offices.html" class="nav-link">Offices</a>
+      <a href="map.html" class="nav-link">Map</a>
+      <a href="about.html" class="nav-link">About</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+      <span class="tt-icon" id="themeIcon">☀️</span>
+    </button>
+    <a href="login.html" class="nav-cta" data-auth-cta>Sign in</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html" onclick="closeMobile()">Home</a>
+    <a href="offices.html" onclick="closeMobile()">Offices</a>
+    <a href="map.html" onclick="closeMobile()">Map</a>
+    <a href="about.html" onclick="closeMobile()">About</a>
+    <a href="login.html" onclick="closeMobile()" data-auth-mobile>Sign in</a>
+  </div>
+</header>
+
+<section class="hp-hero" id="hero">
+  <div class="hp-hero-inner">
+    <div class="hp-hero-badge">
+      <span style="width:7px;height:7px;border-radius:50%;background:#e98224;display:inline-block;"></span> ONE DIRECTORY. PUBLIC SERVICES, MADE EASIER.
+    </div>
+    <h1 class="hp-hero-title">
+      Find the right office,<br/>
+      <span>without the runaround.</span>
+    </h1>
+    <p class="hp-hero-subtitle">
+      Search verified government offices, officers, and services across India.
+    </p>
+    <div class="hp-search-wrap">
+      <div class="hp-search-box">
+        <input type="text" id="heroSearch" class="hp-search-input" placeholder="Office, officer, city, or service" autocomplete="off" aria-label="Search government offices" />
+      </div>
+    </div>
+    <div class="hp-hero-actions">
+      <a href="offices.html" class="hp-btn hp-btn-white">Browse offices</a>
+      <a href="map.html" class="hp-btn hp-btn-outline">Open map</a>
+    </div>
+  </div>
+</section>
+
+<section class="hp-categories" id="categories-section">
+  <div class="container">
+    <h2 class="hp-section-title">Browse by category</h2>
+    <p class="hp-section-subtitle">Start with the department you need</p>
+    <div class="hp-cat-grid">
+      <a href="map.html?cat=police" class="hp-cat-card">
+        <div class="hp-cat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <span class="hp-cat-label">Police</span>
+      </a>
+      <a href="map.html?cat=collectorate" class="hp-cat-card">
+        <div class="hp-cat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+        </div>
+        <span class="hp-cat-label">Collectorate</span>
+      </a>
+      <a href="map.html?cat=health" class="hp-cat-card">
+        <div class="hp-cat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <span class="hp-cat-label">Health</span>
+      </a>
+      <a href="map.html?cat=education" class="hp-cat-card">
+        <div class="hp-cat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V7l8-4 8 4v12"/><path d="M4 11l8 4 8-4"/></svg>
+        </div>
+        <span class="hp-cat-label">Education</span>
+      </a>
+      <a href="map.html?cat=court" class="hp-cat-card">
+        <div class="hp-cat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3M5 21h14M7 9h10l-5 8z"/></svg>
+        </div>
+        <span class="hp-cat-label">Court</span>
+      </a>
+      <a href="map.html?cat=municipal" class="hp-cat-card">
+        <div class="hp-cat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01"/></svg>
+        </div>
+        <span class="hp-cat-label">Municipal</span>
+      </a>
+      <a href="map.html?cat=rto" class="hp-cat-card">
+        <div class="hp-cat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="13" height="9" rx="1"/><path d="M15 10h4l3 3v3h-7"/><circle cx="6.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>
+        </div>
+        <span class="hp-cat-label">RTO</span>
+      </a>
+      <a href="map.html?cat=passport" class="hp-cat-card">
+        <div class="hp-cat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 16c1.2-1.3 2.5-2 4-2s2.8.7 4 2"/></svg>
+        </div>
+        <span class="hp-cat-label">Passport</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hp-features" id="features-section">
+  <div class="container">
+    <div class="hp-features-grid">
+      <div class="hp-feature-card">
+        <div class="hp-feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+        </div>
+        <h3>Search once</h3>
+        <p>Find offices by name, district, department, service, or officer.</p>
+      </div>
+      <div class="hp-feature-card">
+        <div class="hp-feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.2"/></svg>
+        </div>
+        <h3>Get there</h3>
+        <p>Open the map and follow directions to the exact campus.</p>
+      </div>
+      <div class="hp-feature-card">
+        <div class="hp-feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.2-3.2 3.6-5 7-5s5.8 1.8 7 5"/></svg>
+        </div>
+        <h3>Know who to ask</h3>
+        <p>See posted officers, hours, phone numbers, and official websites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hp-cta-section">
+  <div class="container">
+    <div class="hp-cta-inner">
+      <h2>Missing an office?</h2>
+      <p>Suggest a listing so the directory stays useful for everyone.</p>
+      <a href="suggest.html" class="hp-cta-btn">Suggest an office</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">GOV Locator</div>
+        <p>A public directory to help citizens find government offices quickly.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Directory</h4>
+        <a href="offices.html">Offices</a>
+        <a href="map.html">Map</a>
+        <a href="suggest.html">Suggest</a>
+      </div>
+      <div class="footer-links">
+        <h4>Types</h4>
+        <a href="map.html?cat=collectorate">Collector</a>
+        <a href="map.html?cat=rto">RTO</a>
+        <a href="map.html?cat=passport">Passport</a>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <a href="https://india.gov.in" target="_blank" rel="noopener">India.gov.in</a>
+        <a href="https://digitalindia.gov.in" target="_blank" rel="noopener">Digital India</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GOV Locator</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

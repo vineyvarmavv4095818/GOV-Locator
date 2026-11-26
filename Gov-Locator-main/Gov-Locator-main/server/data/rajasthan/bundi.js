@@ -1,0 +1,536 @@
+// Bundi District Government Offices
+// ID Range: 3501–3599
+// Source: https://bundi.rajasthan.gov.in
+// Last Verified: 2025-10
+
+const bundiOffices = [
+  {
+    id: 3501,
+    name: "District Collectorate - Bundi",
+    type: "District Collectorate",
+    category: "collectorate",
+    department: "Revenue & District Administration",
+    district: "Bundi",
+    address: "Collectorate Campus, Civil Lines, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444001",
+    fax: "0747-2444002",
+    email: "collector.bundi@rajasthan.gov.in",
+    website: "https://bundi.rajasthan.gov.in",
+    coordinates: { lat: 25.4370, lng: 75.6494 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Revenue Records",
+      "Domicile Certificate",
+      "Caste Certificate",
+      "Income Certificate",
+      "Land Mutation",
+      "Disaster Relief",
+      "General Administration"
+    ],
+    landmark: "Near Civil Lines, Bundi",
+    officers: [
+      {
+        name: "District Collector, Bundi",
+        designation: "District Collector & District Magistrate",
+        service: "IAS",
+        phone: "0747-2444001",
+        email: "collector.bundi@rajasthan.gov.in",
+        source_url: "https://bundi.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Divisional Commissioner, Kota",
+    source_url: "https://bundi.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3502,
+    name: "Office of Superintendent of Police - Bundi",
+    type: "Superintendent of Police Office",
+    category: "police",
+    department: "Rajasthan Police",
+    district: "Bundi",
+    address: "SP Office, Police Lines, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444100",
+    fax: "",
+    email: "sp.bundi@rajasthan.gov.in",
+    website: "https://police.rajasthan.gov.in",
+    coordinates: { lat: 25.4380, lng: 75.6510 },
+    working_hours: "24×7",
+    closed_on: "None",
+    services: [
+      "Law & Order",
+      "FIR Registration",
+      "Police Verification",
+      "Passport Verification",
+      "Crime Investigation"
+    ],
+    landmark: "Police Lines, Bundi",
+    officers: [
+      {
+        name: "Superintendent of Police, Bundi",
+        designation: "Superintendent of Police",
+        service: "IPS/RPS",
+        phone: "0747-2444100",
+        email: "sp.bundi@rajasthan.gov.in",
+        source_url: "https://police.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Inspector General of Police, Kota Range",
+    source_url: "https://police.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3503,
+    name: "District Hospital - Bundi",
+    type: "District Hospital",
+    category: "hospital",
+    department: "Medical, Health & Family Welfare",
+    district: "Bundi",
+    address: "District Hospital Road, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444300",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://rajswasthya.nic.in",
+    coordinates: { lat: 25.4355, lng: 75.6480 },
+    working_hours: "24×7 (OPD: Mon–Sat 9:00 AM – 2:00 PM)",
+    closed_on: "OPD closed on Sunday & Public Holidays",
+    services: [
+      "OPD Services",
+      "Emergency & Trauma Care",
+      "Maternity Services",
+      "Pathology Lab",
+      "X-Ray & Imaging",
+      "Blood Bank",
+      "Vaccination"
+    ],
+    landmark: "District Hospital Road, Bundi",
+    officers: [
+      {
+        name: "Chief Medical & Health Officer, Bundi",
+        designation: "Chief Medical & Health Officer (CMHO)",
+        service: "RMS",
+        phone: "0747-2444300",
+        email: "Not publicly available",
+        source_url: "https://rajswasthya.nic.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Directorate of Medical & Health Services, Rajasthan",
+    source_url: "https://rajswasthya.nic.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3504,
+    name: "District & Sessions Court - Bundi",
+    type: "District & Sessions Court",
+    category: "court",
+    department: "Rajasthan High Court / District Judiciary",
+    district: "Bundi",
+    address: "Court Campus, Civil Lines, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "Not publicly available",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://hcraj.nic.in",
+    coordinates: { lat: 25.4375, lng: 75.6505 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Civil Cases",
+      "Criminal Cases",
+      "Sessions Trials",
+      "Family Court",
+      "Revenue Appeals"
+    ],
+    landmark: "Near Civil Lines, Bundi",
+    officers: [
+      {
+        name: "District & Sessions Judge, Bundi",
+        designation: "District & Sessions Judge",
+        service: "Rajasthan Judicial Service",
+        phone: "Not publicly available",
+        email: "Not publicly available",
+        source_url: "https://hcraj.nic.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Rajasthan High Court, Jodhpur",
+    source_url: "https://hcraj.nic.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3505,
+    name: "Nagar Parishad - Bundi",
+    type: "Municipal Body",
+    category: "municipal",
+    department: "Urban Local Bodies, Rajasthan",
+    district: "Bundi",
+    address: "Nagar Parishad Office, Station Road, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444500",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://ulb.rajasthan.gov.in",
+    coordinates: { lat: 25.4365, lng: 75.6490 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Birth & Death Certificate",
+      "Building Plan Approval",
+      "Property Tax",
+      "Water & Sewerage Connection",
+      "Trade Licence",
+      "Sanitation Services"
+    ],
+    landmark: "Station Road, Bundi",
+    officers: [
+      {
+        name: "Executive Officer, Nagar Parishad Bundi",
+        designation: "Executive Officer",
+        service: "RAS/Urban Administration",
+        phone: "0747-2444500",
+        email: "Not publicly available",
+        source_url: "https://ulb.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Director, Local Bodies, Rajasthan",
+    source_url: "https://ulb.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3506,
+    name: "Regional Transport Office - Bundi",
+    type: "Regional Transport Office",
+    category: "rto",
+    department: "Transport Department, Rajasthan",
+    district: "Bundi",
+    address: "RTO Office, Collectorate Road, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444600",
+    fax: "",
+    email: "rto.bundi@rajasthan.gov.in",
+    website: "https://transport.rajasthan.gov.in",
+    coordinates: { lat: 25.4360, lng: 75.6498 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Vehicle Registration",
+      "Driving Licence",
+      "Vehicle Fitness Certificate",
+      "Permit Issuance",
+      "Road Tax Collection",
+      "NOC for Vehicle Transfer"
+    ],
+    landmark: "Collectorate Road, Bundi",
+    officers: [
+      {
+        name: "District Transport Officer, Bundi",
+        designation: "District Transport Officer (DTO)",
+        service: "Rajasthan Transport Service",
+        phone: "0747-2444600",
+        email: "rto.bundi@rajasthan.gov.in",
+        source_url: "https://transport.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Transport Commissioner, Rajasthan",
+    source_url: "https://transport.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3507,
+    name: "Head Post Office - Bundi",
+    type: "Head Post Office",
+    category: "postoffice",
+    department: "Department of Posts, India",
+    district: "Bundi",
+    address: "Head Post Office, Station Road, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444700",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://www.indiapost.gov.in",
+    coordinates: { lat: 25.4368, lng: 75.6486 },
+    working_hours: "Mon–Sat: 9:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Mail & Parcel Services",
+      "Speed Post",
+      "Registered Post",
+      "Savings Bank",
+      "Money Order",
+      "Postal Life Insurance",
+      "Aadhaar Services",
+      "Passport Application Acceptance"
+    ],
+    landmark: "Station Road, Bundi",
+    officers: [
+      {
+        name: "Postmaster, Head Post Office Bundi",
+        designation: "Postmaster",
+        service: "Indian Postal Service",
+        phone: "0747-2444700",
+        email: "Not publicly available",
+        source_url: "https://www.indiapost.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Superintendent of Post Offices, Kota Division",
+    source_url: "https://www.indiapost.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3508,
+    name: "PHED Division Office - Bundi",
+    type: "Public Health Engineering Department Division",
+    category: "phed",
+    department: "Public Health Engineering Department (PHED)",
+    district: "Bundi",
+    address: "PHED Division Office, Civil Lines, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444800",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://phed.rajasthan.gov.in",
+    coordinates: { lat: 25.4372, lng: 75.6502 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Drinking Water Supply",
+      "New Water Connection",
+      "Water Quality Testing",
+      "Sewerage Services",
+      "Complaints Resolution"
+    ],
+    landmark: "Civil Lines, Bundi",
+    officers: [
+      {
+        name: "Executive Engineer, PHED Bundi",
+        designation: "Executive Engineer",
+        service: "Rajasthan Engineering Service",
+        phone: "0747-2444800",
+        email: "Not publicly available",
+        source_url: "https://phed.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Superintending Engineer, PHED Circle, Kota",
+    source_url: "https://phed.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3509,
+    name: "PWD Division Office - Bundi",
+    type: "Public Works Department Division",
+    category: "pwd",
+    department: "Public Works Department (PWD)",
+    district: "Bundi",
+    address: "PWD Division Office, Civil Lines, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444900",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://pwd.rajasthan.gov.in",
+    coordinates: { lat: 25.4378, lng: 75.6500 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Road Construction & Maintenance",
+      "Government Buildings Maintenance",
+      "Bridge Construction",
+      "Tender & Contract Management"
+    ],
+    landmark: "Civil Lines, Bundi",
+    officers: [
+      {
+        name: "Executive Engineer, PWD Bundi",
+        designation: "Executive Engineer",
+        service: "Rajasthan Engineering Service",
+        phone: "0747-2444900",
+        email: "Not publicly available",
+        source_url: "https://pwd.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Superintending Engineer, PWD Circle, Kota",
+    source_url: "https://pwd.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3510,
+    name: "District Education Office - Bundi",
+    type: "District Education Office",
+    category: "education",
+    department: "School Education Department, Rajasthan",
+    district: "Bundi",
+    address: "District Education Office, Collectorate Campus, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444200",
+    fax: "",
+    email: "deo.bundi@rajasthan.gov.in",
+    website: "https://education.rajasthan.gov.in",
+    coordinates: { lat: 25.4362, lng: 75.6496 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "School Affiliation",
+      "Transfer & Posting of Teachers",
+      "Scholarship Administration",
+      "Mid-Day Meal Scheme",
+      "RTE Admission",
+      "Examination Services"
+    ],
+    landmark: "Collectorate Campus, Bundi",
+    officers: [
+      {
+        name: "Chief District Education Officer, Bundi",
+        designation: "Chief District Education Officer (CDEO)",
+        service: "Rajasthan Education Service",
+        phone: "0747-2444200",
+        email: "deo.bundi@rajasthan.gov.in",
+        source_url: "https://education.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Director, Secondary Education, Rajasthan, Bikaner",
+    source_url: "https://education.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3511,
+    name: "AVVNL Division Office - Bundi",
+    type: "Electricity Distribution Division",
+    category: "electricity",
+    department: "Ajmer Vidyut Vitran Nigam Ltd (AVVNL)",
+    district: "Bundi",
+    address: "AVVNL Division Office, Station Road, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2444400",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://energy.rajasthan.gov.in/avvnl",
+    coordinates: { lat: 25.4358, lng: 75.6488 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "New Electricity Connection",
+      "Bill Payment",
+      "Meter Complaint",
+      "Power Outage Complaint",
+      "Name Transfer",
+      "Load Enhancement"
+    ],
+    landmark: "Station Road, Bundi",
+    officers: [
+      {
+        name: "Executive Engineer, AVVNL Bundi",
+        designation: "Executive Engineer (Electricity)",
+        service: "AVVNL",
+        phone: "0747-2444400",
+        email: "Not publicly available",
+        source_url: "https://energy.rajasthan.gov.in/avvnl",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Superintending Engineer, AVVNL Kota Circle",
+    source_url: "https://energy.rajasthan.gov.in/avvnl",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  },
+  {
+    id: 3512,
+    name: "Sub-Registrar Office - Bundi",
+    type: "Sub-Registrar Office",
+    category: "registration",
+    department: "Registration & Stamps Department, Rajasthan",
+    district: "Bundi",
+    address: "Sub-Registrar Office, Civil Lines, Bundi, Rajasthan - 323001",
+    city: "Bundi",
+    state: "Rajasthan",
+    pincode: "323001",
+    phone: "0747-2445000",
+    fax: "",
+    email: "Not publicly available",
+    website: "https://igrs.rajasthan.gov.in",
+    coordinates: { lat: 25.4374, lng: 75.6492 },
+    working_hours: "Mon–Sat: 10:00 AM – 5:00 PM",
+    closed_on: "Sunday & Public Holidays",
+    services: [
+      "Property Registration",
+      "Sale Deed",
+      "Gift Deed",
+      "Lease Deed",
+      "Marriage Registration",
+      "Document Search & Certified Copy"
+    ],
+    landmark: "Civil Lines, Bundi",
+    officers: [
+      {
+        name: "Sub-Registrar, Bundi",
+        designation: "Sub-Registrar",
+        service: "Rajasthan Registration Service",
+        phone: "0747-2445000",
+        email: "Not publicly available",
+        source_url: "https://igrs.rajasthan.gov.in",
+        verified_date: "2025-10",
+        verification_status: "unverified"
+      }
+    ],
+    parent_office: "Inspector General of Registration, Rajasthan",
+    source_url: "https://igrs.rajasthan.gov.in",
+    last_verified: "2025-10",
+    verification_status: "unverified"
+  }
+];
+
+module.exports = bundiOffices;

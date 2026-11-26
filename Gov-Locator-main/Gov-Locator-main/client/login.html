@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{var t=localStorage.getItem('gov-locator-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in – GOV Locator</title>
+  <meta name="description" content="Sign in or create an account to access GOV Locator." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80' font-family='serif'>G</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="auth-page">
+
+<a href="index.html" class="auth-back">Back</a>
+<button class="theme-toggle auth-theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+  <span class="tt-icon" id="themeIcon">☀️</span>
+</button>
+
+<main class="auth-wrapper">
+  <div class="auth-logo">
+    <span class="brand-mark">G</span>
+    <div>
+      <div class="auth-logo-text">GOV Locator</div>
+      <div class="auth-logo-sub">Office directory</div>
+    </div>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabSignIn">Sign in</button>
+      <button type="button" class="auth-tab" id="tabCreate">Create account</button>
+    </div>
+
+    <form class="auth-form" id="formSignIn">
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-subtitle">Use the email and password you registered with.</p>
+      <div class="auth-alert" id="loginAlert"></div>
+
+      <label class="auth-label" for="loginEmail">Email</label>
+      <div class="auth-input-wrap">
+        <input type="email" id="loginEmail" class="auth-input" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+
+      <label class="auth-label" for="loginPass">Password</label>
+      <div class="auth-input-wrap">
+        <input type="password" id="loginPass" class="auth-input" placeholder="Your password" required autocomplete="current-password" />
+      </div>
+
+      <button type="submit" class="auth-submit" id="loginSubmit">Sign in</button>
+      <a href="index.html" class="auth-guest-btn">Continue without an account</a>
+    </form>
+
+    <form class="auth-form" id="formCreate" style="display:none;">
+      <h2 class="auth-title">Create an account</h2>
+      <p class="auth-subtitle">Save your place in the directory. No email confirmation needed.</p>
+      <div class="auth-alert" id="signupAlert"></div>
+
+      <label class="auth-label" for="createName">Full name</label>
+      <div class="auth-input-wrap">
+        <input type="text" id="createName" class="auth-input" placeholder="Your name" required autocomplete="name" />
+      </div>
+
+      <label class="auth-label" for="createEmail">Email</label>
+      <div class="auth-input-wrap">
+        <input type="email" id="createEmail" class="auth-input" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+
+      <label class="auth-label" for="createPass">Password</label>
+      <div class="auth-input-wrap">
+        <input type="password" id="createPass" class="auth-input" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
+      </div>
+
+      <label class="auth-label" for="createConfirm">Confirm password</label>
+      <div class="auth-input-wrap">
+        <input type="password" id="createConfirm" class="auth-input" placeholder="Repeat password" required minlength="8" autocomplete="new-password" />
+      </div>
+
+      <button type="submit" class="auth-submit" id="signupSubmit">Create account</button>
+      <a href="index.html" class="auth-guest-btn">Continue without an account</a>
+    </form>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+  function switchTab(tab) {
+    const tabSign = document.getElementById("tabSignIn");
+    const tabCr = document.getElementById("tabCreate");
+    const formSign = document.getElementById("formSignIn");
+    const formCr = document.getElementById("formCreate");
+    const isSignin = tab === "signin";
+    tabSign.classList.toggle("active", isSignin);
+    tabCr.classList.toggle("active", !isSignin);
+    formSign.style.display = isSignin ? "" : "none";
+    formCr.style.display = isSignin ? "none" : "";
+  }
+
+  function showAuthAlert(id, message, ok) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("show");
+    el.classList.toggle("ok", !!ok);
+  }
+
+  document.getElementById("tabSignIn").addEventListener("click", () => switchTab("signin"));
+  document.getElementById("tabCreate").addEventListener("click", () => switchTab("create"));
+
+  if (new URLSearchParams(location.search).get("tab") === "signup") {
+    switchTab("create");
+  }
+
+  if (typeof getAuthUser === "function" && getAuthUser()) {
+    window.location.replace("index.html");
+  }
+
+  document.getElementById("formSignIn").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("loginSubmit");
+    btn.disabled = true;
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("loginEmail").value,
+          password: document.getElementById("loginPass").value,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        showAuthAlert("loginAlert", data.message || "Could not sign in");
+        return;
+      }
+      saveAuthSession(data.token, data.user);
+      showAuthAlert("loginAlert", "Signed in. Redirecting…", true);
+      setTimeout(() => { window.location.href = "index.html"; }, 500);
+    } catch {
+      showAuthAlert("loginAlert", "Network error. Is the server running?");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("formCreate").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pass = document.getElementById("createPass").value;
+    const conf = document.getElementById("createConfirm").value;
+    if (pass !== conf) {
+      showAuthAlert("signupAlert", "Passwords do not match.");
+      return;
+    }
+    const btn = document.getElementById("signupSubmit");
+    btn.disabled = true;
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("createName").value,
+          email: document.getElementById("createEmail").value,
+          password: pass,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        showAuthAlert("signupAlert", data.message || "Could not create account");
+        return;
+      }
+      saveAuthSession(data.token, data.user);
+      showAuthAlert("signupAlert", "Account created. Redirecting…", true);
+      setTimeout(() => { window.location.href = "index.html"; }, 500);
+    } catch {
+      showAuthAlert("signupAlert", "Network error. Is the server running?");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

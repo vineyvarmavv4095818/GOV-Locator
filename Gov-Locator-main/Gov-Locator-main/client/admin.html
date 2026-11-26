@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{var t=localStorage.getItem('gov-locator-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel – GOV Locator</title>
+  <meta name="description" content="Admin dashboard for managing government offices in the GOV Locator directory." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+
+  <style>
+    /* ── Admin-specific styles ── */
+
+    /* Login screen */
+    .admin-login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-dark);
+      padding: 2rem;
+    }
+    .admin-login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-lg);
+    }
+    .admin-login-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .admin-login-logo-text {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+    .admin-login-logo-text span { color: var(--primary); }
+    .admin-login-logo-sub {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .admin-badge {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin: 0 auto 1.5rem;
+      text-align: center;
+    }
+    .admin-login-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      text-align: center;
+    }
+    .admin-login-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Dashboard shell */
+    .admin-shell {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      display: none;
+    }
+
+    /* Admin navbar */
+    .admin-nav {
+      background: var(--bg-nav-scroll);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+      gap: 1rem;
+    }
+    .admin-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      margin-right: auto;
+    }
+    .admin-nav-brand-text {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+    .admin-nav-brand-text span { color: var(--primary); }
+    .admin-nav-pill {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+    }
+    .admin-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    .admin-nav a:hover { color: var(--text-primary); background: var(--bg-input); }
+    .admin-nav-logout {
+      background: rgba(239,68,68,0.1);
+      color: #ef4444 !important;
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: var(--radius-sm);
+      padding: 6px 14px !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .admin-nav-logout:hover {
+      background: rgba(239,68,68,0.2) !important;
+    }
+
+    /* Content area */
+    .admin-content {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+    .stat-card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-sm); }
+    .stat-icon {
+      font-size: 1.75rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: var(--stat-num-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    /* Section cards */
+    .admin-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+    .admin-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .admin-section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-count {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 50px;
+    }
+
+    /* Search bar */
+    .admin-search {
+      display: flex;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .admin-search input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    /* Form inputs (reusing auth pattern) */
+    .admin-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      padding: 10px 14px;
+      font-family: 'Times New Roman', Times, serif;
+      outline: none;
+      transition: var(--transition);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .admin-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,110,247,0.15);
+    }
+    .admin-input::placeholder { color: var(--text-muted); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    thead tr {
+      background: var(--bg-pill);
+    }
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1px solid var(--border);
+    }
+    th:hover { color: var(--text-primary); }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-pill); }
+    .td-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .badge-verified {
+      background: rgba(16,185,129,0.12);
+      color: #10b981;
+      border: 1px solid rgba(16,185,129,0.25);
+    }
+    .badge-unverified {
+      background: rgba(245,158,11,0.12);
+      color: #f59e0b;
+      border: 1px solid rgba(245,158,11,0.25);
+    }
+    .badge-type {
+      background: rgba(26,110,247,0.1);
+      color: var(--primary-light);
+      border: 1px solid rgba(26,110,247,0.2);
+    }
+
+    /* Action buttons */
+    .btn-row { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-sm {
+      font-size: 0.72rem;
+      padding: 5px 10px;
+    }
+    .btn-md {
+      font-size: 0.85rem;
+      padding: 10px 20px;
+    }
+    .btn-lg {
+      font-size: 0.9rem;
+      padding: 12px 24px;
+      width: 100%;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success {
+      background: rgba(16,185,129,0.15);
+      color: #10b981;
+      border: 1px solid rgba(16,185,129,0.3);
+    }
+    .btn-success:hover { background: rgba(16,185,129,0.25); }
+    .btn-warning {
+      background: rgba(245,158,11,0.15);
+      color: #f59e0b;
+      border: 1px solid rgba(245,158,11,0.3);
+    }
+    .btn-warning:hover { background: rgba(245,158,11,0.25); }
+    .btn-danger {
+      background: rgba(239,68,68,0.1);
+      color: #ef4444;
+      border: 1px solid rgba(239,68,68,0.2);
+    }
+    .btn-danger:hover { background: rgba(239,68,68,0.2); }
+
+    /* Add Office Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      padding: 1.5rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.3px;
+    }
+    .form-label .required { color: #ef4444; margin-left: 2px; }
+    .form-actions {
+      padding: 0 1.5rem 1.5rem;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.2s ease;
+    }
+    @keyframes modalIn {
+      from { transform: translateY(20px) scale(0.97); opacity: 0; }
+      to   { transform: none; opacity: 1; }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+      z-index: 1;
+    }
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .modal-close {
+      background: var(--bg-close-btn);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .modal-close:hover { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+    /* Verification queue card */
+    .verify-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .verify-card:last-child { border-bottom: none; }
+    .verify-info { flex: 1; min-width: 0; }
+    .verify-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .verify-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+    }
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .empty-state p { font-size: 0.875rem; }
+
+    /* Loading row */
+    .loading-row td {
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Sort indicator */
+    .sort-ind { margin-left: 4px; opacity: 0.5; }
+    .sort-active .sort-ind { opacity: 1; color: var(--primary); }
+
+    /* Toast */
+    .admin-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.3s ease forwards;
+      pointer-events: auto;
+      max-width: 340px;
+      border-left: 3px solid var(--primary);
+    }
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.error   { border-left-color: #ef4444; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    @keyframes toastIn {
+      from { transform: translateX(20px); opacity: 0; }
+      to   { transform: none; opacity: 1; }
+    }
+    @keyframes toastOut {
+      to { transform: translateX(20px); opacity: 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .admin-nav { padding: 0 1rem; gap: 0.5rem; }
+      .admin-content { padding: 1rem 0.75rem 3rem; }
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .admin-nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ LOGIN SCREEN ═══════════════════ -->
+<div class="admin-login-wrap" id="loginScreen">
+  <div class="admin-login-card">
+    <div class="admin-login-logo">
+      <span style="font-size:28px;">🏛️</span>
+      <div>
+        <div class="admin-login-logo-text">GOV<span>Locator</span></div>
+        <div class="admin-login-logo-sub">OFFICE DIRECTORY</div>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <span class="admin-badge">🛡️ ADMIN ACCESS</span>
+    </div>
+    <h2>Admin Sign In</h2>
+    <p>Enter the administrator password to access the dashboard</p>
+
+    <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+      <label class="form-label" for="adminPassInput" style="display:block;margin-bottom:6px;">Admin Password</label>
+      <div class="auth-input-wrap" style="margin-bottom:1.25rem;">
+        <span class="auth-input-icon">🔑</span>
+        <input type="password" id="adminPassInput" class="auth-input" placeholder="Enter admin password" required autocomplete="current-password" />
+        <button type="button" class="auth-eye" onclick="toggleAdminPass()" aria-label="Show password">
+          <svg id="adminPassEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div id="loginError" style="color:#ef4444;font-size:0.8rem;margin-bottom:0.75rem;display:none;">
+        ❌ Incorrect password. Please try again.
+      </div>
+      <button type="submit" class="auth-submit">Access Admin Panel →</button>
+    </form>
+
+    <div style="margin-top:1.25rem;text-align:center;">
+      <a href="index.html" style="color:var(--text-muted);font-size:0.8rem;text-decoration:none;">← Back to GOV Locator</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ DASHBOARD SHELL ═══════════════════ -->
+<div class="admin-shell" id="adminShell">
+
+  <!-- Navbar -->
+  <nav class="admin-nav">
+    <a href="index.html" class="admin-nav-brand">
+      <span style="font-size:22px;">🏛️</span>
+      <div>
+        <div class="admin-nav-brand-text">GOV<span>Locator</span></div>
+      </div>
+      <span class="admin-nav-pill">ADMIN</span>
+    </a>
+    <a href="index.html">Home</a>
+    <a href="#officeList">Offices</a>
+    <a href="#addOffice">Add</a>
+    <a href="#verifyQueue">Verify</a>
+    <button class="btn admin-nav-logout" onclick="handleLogout()">Logout</button>
+  </nav>
+
+  <!-- Content -->
+  <div class="admin-content">
+
+    <!-- Page title -->
+    <div style="margin-bottom:1.75rem;">
+      <h1 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin-bottom:4px;">Admin Dashboard</h1>
+      <p style="font-size:0.85rem;color:var(--text-muted);">Manage offices, verify entries, and maintain the GOV Locator directory.</p>
+    </div>
+
+    <!-- ── Stats Bar ── -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-card">
+        <span class="stat-icon">🏢</span>
+        <div>
+          <div class="stat-num" id="statTotal">—</div>
+          <div class="stat-label">Total Offices</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">✅</span>
+        <div>
+          <div class="stat-num" id="statVerified">—</div>
+          <div class="stat-label">Verified</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">👮</span>
+        <div>
+          <div class="stat-num" id="statOfficers">—</div>
+          <div class="stat-label">Officers</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🗺️</span>
+        <div>
+          <div class="stat-num" id="statDistricts">—</div>
+          <div class="stat-label">Districts</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Office List ── -->
+    <div class="admin-section" id="officeList">
+      <div class="admin-section-header">
+        <div class="admin-section-title">
+          🏢 Office Directory
+          <span class="section-count" id="officeCount">0</span>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <select class="admin-input" id="filterVerified" style="width:auto;padding:8px 12px;" onchange="applyFilters()">
+            <option value="">All Status</option>
+            <option value="verified">Verified</option>
+            <option value="unverified">Unverified</option>
+          </select>
+          <button class="btn btn-primary btn-md" onclick="loadOffices()" title="Refresh">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="admin-search">
+        <input type="text" class="admin-input" id="officeSearch" placeholder="🔍  Search by name, district, city, type…" oninput="applyFilters()" style="max-width:480px;" />
+      </div>
+      <div class="table-wrap">
+        <table id="officesTable">
+          <thead>
+            <tr>
+              <th onclick="sortTable('name')">Name <span class="sort-ind" id="sort-name">↕</span></th>
+              <th onclick="sortTable('type')">Type <span class="sort-ind" id="sort-type">↕</span></th>
+              <th onclick="sortTable('district')">District <span class="sort-ind" id="sort-district">↕</span></th>
+              <th onclick="sortTable('city')">City <span class="sort-ind" id="sort-city">↕</span></th>
+              <th onclick="sortTable('verification_status')">Status <span class="sort-ind" id="sort-verification_status">↕</span></th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="officesTbody">
+            <tr class="loading-row"><td colspan="6">⏳ Loading offices…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Add Office Form ── -->
+    <div class="admin-section" id="addOffice">
+      <div class="admin-section-header">
+        <div class="admin-section-title">➕ Add New Office</div>
+      </div>
+      <form id="addOfficeForm" onsubmit="handleAddOffice(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Name <span class="required">*</span></label>
+            <input class="admin-input" name="name" placeholder="e.g. District Collectorate" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type <span class="required">*</span></label>
+            <select class="admin-input" name="type" required>
+              <option value="">Select type…</option>
+              <option>Government Office</option>
+              <option>Police Station</option>
+              <option>Hospital</option>
+              <option>Post Office</option>
+              <option>Court</option>
+              <option>Bank</option>
+              <option>Municipality</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <input class="admin-input" name="category" placeholder="e.g. Revenue, Law, Health" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Department</label>
+            <input class="admin-input" name="department" placeholder="e.g. Home Ministry" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">District <span class="required">*</span></label>
+            <input class="admin-input" name="district" placeholder="e.g. Mumbai Suburban" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="admin-input" name="city" placeholder="e.g. Mumbai" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pincode</label>
+            <input class="admin-input" name="pincode" placeholder="400001" maxlength="6" />
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">Address</label>
+            <input class="admin-input" name="address" placeholder="Full street address" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="admin-input" name="phone" placeholder="+91 22 2345 6789" type="tel" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="admin-input" name="email" placeholder="office@gov.in" type="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Website</label>
+            <input class="admin-input" name="website" placeholder="https://..." type="url" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Latitude</label>
+            <input class="admin-input" name="lat" placeholder="19.0760" type="number" step="any" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Longitude</label>
+            <input class="admin-input" name="lng" placeholder="72.8777" type="number" step="any" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Working Hours</label>
+            <input class="admin-input" name="working_hours" placeholder="Mon–Fri 9am–6pm" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Verification Status</label>
+            <select class="admin-input" name="verification_status">
+              <option value="unverified">Unverified</option>
+              <option value="verified">Verified</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">Services (comma-separated)</label>
+            <input class="admin-input" name="services" placeholder="Passport, Ration Card, Aadhaar" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-md">➕ Add Office</button>
+          <button type="reset" class="btn btn-warning btn-md" style="width:auto;">✕ Clear</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ── Verification Queue ── -->
+    <div class="admin-section" id="verifyQueue">
+      <div class="admin-section-header">
+        <div class="admin-section-title">
+          ⏳ Verification Queue
+          <span class="section-count" id="queueCount">0</span>
+        </div>
+        <button class="btn btn-primary btn-md" onclick="loadVerifyQueue()">↻ Refresh</button>
+      </div>
+      <div id="verifyQueueList">
+        <div class="empty-state">
+          <div class="empty-icon">✅</div>
+          <p>All offices are verified!</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /admin-content -->
+</div><!-- /adminShell -->
+
+<!-- ═══════════════════ EDIT MODAL ═══════════════════ -->
+<div class="modal-overlay" id="editModal" onclick="closeEditModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Edit Office</div>
+      <button class="modal-close" onclick="closeEditModal()" aria-label="Close">✕</button>
+    </div>
+    <form id="editOfficeForm" onsubmit="handleEditOffice(event)">
+      <input type="hidden" id="editId" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Name <span class="required">*</span></label>
+          <input class="admin-input" id="editName" name="name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type <span class="required">*</span></label>
+          <select class="admin-input" id="editType" name="type" required>
+            <option>Government Office</option>
+            <option>Police Station</option>
+            <option>Hospital</option>
+            <option>Post Office</option>
+            <option>Court</option>
+            <option>Bank</option>
+            <option>Municipality</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <input class="admin-input" id="editCategory" name="category" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Department</label>
+          <input class="admin-input" id="editDepartment" name="department" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">District</label>
+          <input class="admin-input" id="editDistrict" name="district" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <input class="admin-input" id="editCity" name="city" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pincode</label>
+          <input class="admin-input" id="editPincode" name="pincode" maxlength="6" />
+        </div>
+        <div class="form-group full-width">
+          <label class="form-label">Address</label>
+          <input class="admin-input" id="editAddress" name="address" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="admin-input" id="editPhone" name="phone" type="tel" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="admin-input" id="editEmail" name="email" type="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Website</label>
+          <input class="admin-input" id="editWebsite" name="website" type="url" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Latitude</label>
+          <input class="admin-input" id="editLat" name="lat" type="number" step="any" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Longitude</label>
+          <input class="admin-input" id="editLng" name="lng" type="number" step="any" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Working Hours</label>
+          <input class="admin-input" id="editWorkingHours" name="working_hours" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Verification Status</label>
+          <select class="admin-input" id="editVerificationStatus" name="verification_status">
+            <option value="unverified">Unverified</option>
+            <option value="verified">Verified</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label class="form-label">Services (comma-separated)</label>
+          <input class="admin-input" id="editServices" name="services" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-md">💾 Save Changes</button>
+        <button type="button" class="btn btn-warning btn-md" onclick="closeEditModal()" style="width:auto;">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="admin-toast" id="adminToast"></div>
+
+<script>
+  /* ════════════════════════════════════════════════════
+     Constants
+  ════════════════════════════════════════════════════ */
+  const ADMIN_PASSWORD  = 'govlocator-admin-2025';
+  const ADMIN_TOKEN     = 'govlocator-admin-2025';
+  const API_BASE        = '';            // same-origin; adjust if backend runs on a different port
+  const SESSION_KEY     = 'adminAuthed';
+
+  /* ════════════════════════════════════════════════════
+     State
+  ════════════════════════════════════════════════════ */
+  let allOffices = [];
+  let sortCol    = 'name';
+  let sortAsc    = true;
+
+  /* ════════════════════════════════════════════════════
+     Boot
+  ════════════════════════════════════════════════════ */
+  (function init() {
+    applyTheme();
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      showDashboard();
+    }
+  })();
+
+  /* ════════════════════════════════════════════════════
+     Theme (inherit from app.js logic if present)
+  ════════════════════════════════════════════════════ */
+  function applyTheme() {
+    const saved = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+
+  /* ════════════════════════════════════════════════════
+     Login / Logout
+  ════════════════════════════════════════════════════ */
+  function handleAdminLogin(e) {
+    e.preventDefault();
+    const val = document.getElementById('adminPassInput').value.trim();
+    const errEl = document.getElementById('loginError');
+    if (val === ADMIN_PASSWORD) {
+      errEl.style.display = 'none';
+      sessionStorage.setItem(SESSION_KEY, '1');
+      showDashboard();
+    } else {
+      errEl.style.display = 'block';
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminPassInput').focus();
+    }
+  }
+
+  function handleLogout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    document.getElementById('adminShell').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminPassInput').value = '';
+    showToast('👋 Logged out successfully', 'success');
+  }
+
+  function toggleAdminPass() {
+    const inp = document.getElementById('adminPassInput');
+    const ico = document.getElementById('adminPassEyeIcon');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      ico.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    } else {
+      inp.type = 'password';
+      ico.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    }
+  }
+
+  function showDashboard() {
+    document.getElementById('loginScreen').style.display  = 'none';
+    document.getElementById('adminShell').style.display = 'block';
+    loadStats();
+    loadOffices();
+    loadVerifyQueue();
+  }
+
+  /* ════════════════════════════════════════════════════
+     API helpers
+  ════════════════════════════════════════════════════ */
+  function adminHeaders(extra) {
+    return Object.assign({ 'Content-Type': 'application/json', 'x-admin-token': ADMIN_TOKEN }, extra || {});
+  }
+
+  async function apiFetch(path, opts) {
+    try {
+      const res = await fetch(API_BASE + path, opts);
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || res.statusText);
+      }
+      return await res.json();
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /* ════════════════════════════════════════════════════
+     Stats
+  ════════════════════════════════════════════════════ */
+  async function loadStats() {
+    try {
+      const data = await apiFetch('/api/stats', { headers: adminHeaders() });
+      setEl('statTotal',    data.total     ?? '—');
+      setEl('statVerified', data.verified  ?? '—');
+      setEl('statOfficers', data.officers  ?? '—');
+      setEl('statDistricts',data.districts ?? '—');
+    } catch (err) {
+      // Stats endpoint may not exist yet — silently fail
+      console.warn('Stats fetch failed:', err.message);
+    }
+  }
+
+  function setEl(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
+  /* ════════════════════════════════════════════════════
+     Office List
+  ════════════════════════════════════════════════════ */
+  async function loadOffices() {
+    const tbody = document.getElementById('officesTbody');
+    tbody.innerHTML = '<tr class="loading-row"><td colspan="6">⏳ Loading offices…</td></tr>';
+    try {
+      const data = await apiFetch('/api/offices', { headers: adminHeaders() });
+      allOffices = Array.isArray(data) ? data : (data.offices || data.data || []);
+      applyFilters();
+    } catch (err) {
+      tbody.innerHTML = `<tr class="loading-row"><td colspan="6">❌ Failed to load offices: ${escHtml(err.message)}</td></tr>`;
+      showToast('Failed to load offices: ' + err.message, 'error');
+    }
+  }
+
+  function applyFilters() {
+    const q      = (document.getElementById('officeSearch').value || '').toLowerCase();
+    const status = document.getElementById('filterVerified').value;
+
+    let filtered = allOffices.filter(o => {
+      const matchQ = !q || [o.name, o.type, o.district, o.city, o.category, o.department]
+        .some(v => v && String(v).toLowerCase().includes(q));
+      const matchS = !status || (o.verification_status || 'unverified') === status;
+      return matchQ && matchS;
+    });
+
+    filtered = sortData(filtered);
+    renderOfficeTable(filtered);
+    document.getElementById('officeCount').textContent = filtered.length;
+  }
+
+  function sortData(arr) {
+    return [...arr].sort((a, b) => {
+      const va = String(a[sortCol] || '').toLowerCase();
+      const vb = String(b[sortCol] || '').toLowerCase();
+      return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    });
+  }
+
+  function sortTable(col) {
+    if (sortCol === col) { sortAsc = !sortAsc; }
+    else { sortCol = col; sortAsc = true; }
+
+    // Update sort indicators
+    document.querySelectorAll('.sort-ind').forEach(el => el.textContent = '↕');
+    const ind = document.getElementById('sort-' + col);
+    if (ind) ind.textContent = sortAsc ? '↑' : '↓';
+
+    applyFilters();
+  }
+
+  function renderOfficeTable(offices) {
+    const tbody = document.getElementById('officesTbody');
+    if (!offices.length) {
+      tbody.innerHTML = '<tr class="loading-row"><td colspan="6">No offices found.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = offices.map(o => {
+      const verified = (o.verification_status || 'unverified') === 'verified';
+      return `
+        <tr>
+          <td class="td-name" title="${escHtml(o.name || '')}">${escHtml(o.name || '—')}</td>
+          <td><span class="badge badge-type">${escHtml(o.type || '—')}</span></td>
+          <td>${escHtml(o.district || '—')}</td>
+          <td>${escHtml(o.city || '—')}</td>
+          <td>
+            <span class="badge ${verified ? 'badge-verified' : 'badge-unverified'}">
+              ${verified ? '✅ Verified' : '⏳ Unverified'}
+            </span>
+          </td>
+          <td>
+            <div class="btn-row">
+              <button class="btn btn-warning btn-sm" onclick="openEditModal(${escAttr(o._id || o.id)})">✏️ Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="handleDelete(${escAttr(o._id || o.id)}, ${escAttr(o.name)})">🗑 Delete</button>
+              ${!verified ? `<button class="btn btn-success btn-sm" onclick="handleVerify(${escAttr(o._id || o.id)})">✓ Verify</button>` : ''}
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+  }
+
+  /* ════════════════════════════════════════════════════
+     Add Office
+  ════════════════════════════════════════════════════ */
+  async function handleAddOffice(e) {
+    e.preventDefault();
+    const form    = e.target;
+    const payload = collectForm(form);
+
+    try {
+      await apiFetch('/api/admin/offices', {
+        method:  'POST',
+        headers: adminHeaders(),
+        body:    JSON.stringify(payload),
+      });
+      showToast('✅ Office added successfully!', 'success');
+      form.reset();
+      loadOffices();
+      loadVerifyQueue();
+      loadStats();
+    } catch (err) {
+      showToast('❌ Failed to add office: ' + err.message, 'error');
+    }
+  }
+
+  /* ════════════════════════════════════════════════════
+     Edit Modal
+  ════════════════════════════════════════════════════ */
+  function openEditModal(id) {
+    const o = allOffices.find(x => String(x._id || x.id) === String(id));
+    if (!o) { showToast('Office not found in local data', 'error'); return; }
+
+    document.getElementById('editId').value = String(o._id || o.id || '');
+    setField('editName',               o.name);
+    setField('editType',               o.type);
+    setField('editCategory',           o.category);
+    setField('editDepartment',         o.department);
+    setField('editDistrict',           o.district);
+    setField('editCity',               o.city);
+    setField('editPincode',            o.pincode);
+    setField('editAddress',            o.address);
+    setField('editPhone',              o.phone);
+    setField('editEmail',              o.email);
+    setField('editWebsite',            o.website);
+    setField('editLat',                o.lat);
+    setField('editLng',                o.lng);
+    setField('editWorkingHours',       o.working_hours);
+    setField('editVerificationStatus', o.verification_status || 'unverified');
+    setField('editServices',           Array.isArray(o.services) ? o.services.join(', ') : (o.services || ''));
+
+    document.getElementById('editModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeEditModal(e) {
+    if (e && e.target !== document.getElementById('editModal')) return;
+    document.getElementById('editModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  async function handleEditOffice(e) {
+    e.preventDefault();
+    const id      = document.getElementById('editId').value;
+    const payload = collectForm(document.getElementById('editOfficeForm'));
+
+    try {
+      await apiFetch('/api/admin/offices/' + id, {
+        method:  'PUT',
+        headers: adminHeaders(),
+        body:    JSON.stringify(payload),
+      });
+      showToast('✅ Office updated successfully!', 'success');
+      document.getElementById('editModal').classList.remove('active');
+      document.body.style.overflow = '';
+      loadOffices();
+      loadVerifyQueue();
+      loadStats();
+    } catch (err) {
+      showToast('❌ Failed to update office: ' + err.message, 'error');
+    }
+  }
+
+  /* ════════════════════════════════════════════════════
+     Delete
+  ════════════════════════════════════════════════════ */
+  async function handleDelete(id, name) {
+    if (!confirm(`Delete "${name}"?\nThis action cannot be undone.`)) return;
+    try {
+      await apiFetch('/api/admin/offices/' + id, {
+        method:  'DELETE',
+        headers: adminHeaders(),
+      });
+      showToast('🗑 Office deleted.', 'success');
+      loadOffices();
+      loadVerifyQueue();
+      loadStats();
+    } catch (err) {
+      showToast('❌ Delete failed: ' + err.message, 'error');
+    }
+  }
+
+  /* ════════════════════════════════════════════════════
+     Verify
+  ════════════════════════════════════════════════════ */
+  async function handleVerify(id) {
+    try {
+      await apiFetch('/api/admin/verify/' + id, {
+        method:  'POST',
+        headers: adminHeaders(),
+      });
+      showToast('✅ Office marked as verified!', 'success');
+      loadOffices();
+      loadVerifyQueue();
+      loadStats();
+    } catch (err) {
+      showToast('❌ Verification failed: ' + err.message, 'error');
+    }
+  }
+
+  /* ════════════════════════════════════════════════════
+     Verification Queue
+  ════════════════════════════════════════════════════ */
+  async function loadVerifyQueue() {
+    const container = document.getElementById('verifyQueueList');
+    const countEl   = document.getElementById('queueCount');
+
+    // Derive from allOffices if already loaded
+    let unverified = allOffices.filter(o => (o.verification_status || 'unverified') !== 'verified');
+
+    // If not loaded yet, fetch fresh
+    if (!allOffices.length) {
+      try {
+        const data = await apiFetch('/api/offices', { headers: adminHeaders() });
+        const list = Array.isArray(data) ? data : (data.offices || data.data || []);
+        unverified = list.filter(o => (o.verification_status || 'unverified') !== 'verified');
+      } catch (err) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-icon">❌</div><p>Failed to load queue: ${escHtml(err.message)}</p></div>`;
+        return;
+      }
+    }
+
+    countEl.textContent = unverified.length;
+
+    if (!unverified.length) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div><p>All offices are verified!</p></div>';
+      return;
+    }
+
+    container.innerHTML = unverified.map(o => `
+      <div class="verify-card">
+        <div class="verify-info">
+          <div class="verify-name">${escHtml(o.name || '—')}</div>
+          <div class="verify-meta">
+            <span class="badge badge-type" style="font-size:0.65rem;">${escHtml(o.type || '—')}</span>
+            &nbsp;${escHtml(o.district || '')}${o.city ? ', ' + escHtml(o.city) : ''}
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-success btn-sm" onclick="handleVerify(${escAttr(o._id || o.id)})">✓ Mark Verified</button>
+          <button class="btn btn-warning btn-sm" onclick="openEditModal(${escAttr(o._id || o.id)})">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="handleDelete(${escAttr(o._id || o.id)}, ${escAttr(o.name)})">🗑</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ════════════════════════════════════════════════════
+     Utilities
+  ════════════════════════════════════════════════════ */
+  function collectForm(form) {
+    const fd  = new FormData(form);
+    const obj = {};
+    fd.forEach((v, k) => {
+      if (k === 'services') {
+        obj[k] = v ? v.split(',').map(s => s.trim()).filter(Boolean) : [];
+      } else if (k === 'lat' || k === 'lng') {
+        obj[k] = v ? parseFloat(v) : null;
+      } else {
+        obj[k] = v || null;
+      }
+    });
+    return obj;
+  }
+
+  function setField(id, val) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = (val !== null && val !== undefined) ? val : '';
+  }
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  function escAttr(s) {
+    // For inline onclick='...' numeric IDs / short strings
+    return JSON.stringify(String(s || ''));
+  }
+
+  /* ── Toast ── */
+  function showToast(msg, type) {
+    const container = document.getElementById('adminToast');
+    const item      = document.createElement('div');
+    item.className  = 'toast-item ' + (type || '');
+    item.textContent = msg;
+    container.appendChild(item);
+    setTimeout(() => {
+      item.style.animation = 'toastOut 0.3s ease forwards';
+      setTimeout(() => item.remove(), 300);
+    }, 3500);
+  }
+
+  /* ── Keyboard shortcuts ── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.getElementById('editModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+
+</body>
+</html>

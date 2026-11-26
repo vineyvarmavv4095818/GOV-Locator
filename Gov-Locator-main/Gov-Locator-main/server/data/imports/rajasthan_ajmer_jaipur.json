@@ -1,0 +1,2848 @@
+{
+  "metadata": {
+    "title": "Rajasthan Government Offices & Officers Dataset (Ajmer & Jaipur)",
+    "exportDate": "2026-10-31T17:41:08.591Z",
+    "stats": {
+      "totalDistricts": 2,
+      "totalOffices": 63,
+      "totalOfficers": 65,
+      "districts": [
+        {
+          "slug": "ajmer",
+          "name": "Ajmer",
+          "officeCount": 30,
+          "officerCount": 30
+        },
+        {
+          "slug": "jaipur",
+          "name": "Jaipur",
+          "officeCount": 33,
+          "officerCount": 35
+        }
+      ]
+    },
+    "version": "2.0.0"
+  },
+  "offices": [
+    {
+      "id": 66,
+      "name": "District Collector & District Magistrate Office - Ajmer",
+      "type": "District Collector",
+      "category": "collectorate",
+      "department": "Revenue Department",
+      "district": "Ajmer",
+      "address": "Collectorate Campus, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2627421",
+      "fax": "0145-2627450",
+      "email": "rajajm@nic.in",
+      "website": "https://ajmer.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4499,
+        "lng": 74.6399
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Revenue Records",
+        "Caste Certificate",
+        "Income Certificate",
+        "Domicile Certificate",
+        "Arms Licence",
+        "Disaster Management",
+        "Election Management",
+        "Law & Order"
+      ],
+      "landmark": "Civil Lines, near Circuit House",
+      "officers": [
+        {
+          "name": "Shri Lok Bandhu",
+          "designation": "District Collector & District Magistrate",
+          "service": "IAS",
+          "phone": "0145-2627421",
+          "email": "rajajm@nic.in",
+          "source_url": "https://ajmer.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://ajmer.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 201,
+      "name": "Divisional Commissioner Office - Ajmer",
+      "type": "Divisional Commissioner",
+      "category": "collectorate",
+      "department": "Revenue Department",
+      "district": "Ajmer",
+      "address": "Divisional Commissioner Office, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2425301",
+      "fax": "0145-2425302",
+      "email": "divcom-ajm-rj@nic.in",
+      "website": "https://ajmer.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.451,
+        "lng": 74.6405
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Revenue Appeals",
+        "Administrative Supervision of Ajmer Division",
+        "District Coordination",
+        "Divisional Grievance Hearing"
+      ],
+      "landmark": "Civil Lines, near Collectorate",
+      "officers": [
+        {
+          "name": "Divisional Commissioner Office",
+          "designation": "Divisional Commissioner, Ajmer Division",
+          "service": "IAS",
+          "phone": "0145-2425301",
+          "email": "divcom-ajm-rj@nic.in",
+          "source_url": "https://ajmer.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://ajmer.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 202,
+      "name": "Additional District Magistrate (Administration) Office - Ajmer",
+      "type": "ADM Office",
+      "category": "collectorate",
+      "department": "Revenue Department",
+      "district": "Ajmer",
+      "address": "Collectorate Campus, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2627100",
+      "fax": "",
+      "email": "ajmer1adm@gmail.com",
+      "website": "https://ajmer.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.45,
+        "lng": 74.6398
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Administrative Coordination",
+        "District Election Management",
+        "Executive Magisterial Functions",
+        "District Nodal Officer"
+      ],
+      "landmark": "Inside Collectorate Campus",
+      "officers": [
+        {
+          "name": "Dr. Abhishek Goyal",
+          "designation": "Additional District Magistrate (Administration) & Nodal Officer",
+          "service": "RAS",
+          "phone": "0145-2627100",
+          "email": "ajmer1adm@gmail.com",
+          "source_url": "https://ajmer.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://ajmer.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 225,
+      "name": "Board of Revenue for Rajasthan (Rajasva Mandal) - Head Office, Ajmer",
+      "type": "Revenue Board",
+      "category": "land",
+      "department": "Revenue Department",
+      "district": "Ajmer",
+      "address": "Board of Revenue Complex, Todarmal Marg, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2627444",
+      "fax": "0145-2427494",
+      "email": "chairman-bor-rj@nic.in",
+      "website": "https://landrecords.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.452,
+        "lng": 74.6375
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Apex Revenue Appellate Court of Rajasthan",
+        "Land Records Management (Apna Khata)",
+        "Revenue Board Judicial Benches",
+        "Land Settlement Directives"
+      ],
+      "landmark": "Todarmal Marg, Civil Lines",
+      "officers": [
+        {
+          "name": "Chairman, Board of Revenue",
+          "designation": "Chairman, Board of Revenue Rajasthan",
+          "service": "IAS (Apex Scale)",
+          "phone": "0145-2627444",
+          "email": "chairman-bor-rj@nic.in",
+          "source_url": "https://landrecords.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Registrar, Board of Revenue",
+          "designation": "Registrar, Board of Revenue",
+          "service": "IAS",
+          "phone": "0145-2427494",
+          "email": "reg-bor-rj@nic.in",
+          "source_url": "https://landrecords.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://landrecords.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 220,
+      "name": "Revenue Appellate Authority (RAA) Office - Ajmer",
+      "type": "Revenue Office",
+      "category": "land",
+      "department": "Revenue Department",
+      "district": "Ajmer",
+      "address": "Collectorate Campus, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2627178",
+      "fax": "",
+      "email": "raa.ajmer@rajasthan.gov.in",
+      "website": "https://ajmer.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4498,
+        "lng": 74.64
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Revenue Appeals against SDM orders",
+        "Land Dispute Resolution"
+      ],
+      "landmark": "Inside Collectorate Campus",
+      "officers": [
+        {
+          "name": "Revenue Appellate Authority Officer",
+          "designation": "Revenue Appellate Authority (RAA)",
+          "service": "RAS (Senior Scale)",
+          "phone": "0145-2627178",
+          "email": "raa.ajmer@rajasthan.gov.in",
+          "source_url": "https://ajmer.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://ajmer.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 67,
+      "name": "Tehsil Office - Ajmer",
+      "type": "Tehsil Office",
+      "category": "tehsil",
+      "department": "Revenue Department",
+      "district": "Ajmer",
+      "address": "Tehsil Office, Near Collectorate, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2627253",
+      "fax": "",
+      "email": "tehsildar.ajmer@rajasthan.gov.in",
+      "website": "https://ajmer.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.452,
+        "lng": 74.6385
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Land Records",
+        "Mutation",
+        "Certificate Issuance",
+        "Khasra Khatoni",
+        "Land Registration",
+        "Revenue Certifications"
+      ],
+      "landmark": "Near Collectorate",
+      "officers": [
+        {
+          "name": "Tehsildar Ajmer",
+          "designation": "Tehsildar, Ajmer Tehsil",
+          "service": "Rajasthan Tehsildar Service",
+          "phone": "0145-2627253",
+          "email": "tehsildar.ajmer@rajasthan.gov.in",
+          "source_url": "https://ajmer.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://ajmer.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 203,
+      "name": "Sub Divisional Magistrate (SDM) Office - Ajmer",
+      "type": "SDM Office",
+      "category": "tehsil",
+      "department": "Revenue Department",
+      "district": "Ajmer",
+      "address": "SDM Office, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2422517",
+      "fax": "",
+      "email": "sdm.ajmer@rajasthan.gov.in",
+      "website": "https://ajmer.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4505,
+        "lng": 74.6395
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Revenue Court Proceedings",
+        "Sub-Division Administration",
+        "Magisterial Inquiry",
+        "Law & Order Management"
+      ],
+      "landmark": "Near Collectorate",
+      "officers": [
+        {
+          "name": "Sub Divisional Magistrate",
+          "designation": "Sub Divisional Officer & Magistrate (SDM), Ajmer",
+          "service": "RAS",
+          "phone": "0145-2422517",
+          "email": "sdm.ajmer@rajasthan.gov.in",
+          "source_url": "https://ajmer.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://ajmer.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 221,
+      "name": "Tehsil Office - Beawar",
+      "type": "Tehsil Office",
+      "category": "tehsil",
+      "department": "Revenue Department",
+      "district": "Ajmer",
+      "address": "Tehsil Campus, Station Road, Beawar, Ajmer Region, Rajasthan 305901",
+      "city": "Beawar",
+      "state": "Rajasthan",
+      "pincode": "305901",
+      "phone": "01462-257132",
+      "fax": "",
+      "email": "tehsildar.beawar@rajasthan.gov.in",
+      "website": "https://ajmer.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.1011,
+        "lng": 74.32
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Land Records",
+        "Mutation",
+        "Certificate Issuance",
+        "Khasra Khatoni",
+        "Revenue Dispute Hearing"
+      ],
+      "landmark": "Beawar City Center",
+      "officers": [
+        {
+          "name": "Tehsildar Beawar",
+          "designation": "Tehsildar, Beawar",
+          "service": "Rajasthan Tehsildar Service",
+          "phone": "01462-257132",
+          "email": "tehsildar.beawar@rajasthan.gov.in",
+          "source_url": "https://ajmer.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://ajmer.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 204,
+      "name": "Superintendent of Police (SP) Office - Ajmer",
+      "type": "Police Station",
+      "category": "police",
+      "department": "Rajasthan Police",
+      "district": "Ajmer",
+      "address": "SP Office Campus, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2629910",
+      "fax": "0145-2422522",
+      "email": "sp.ajmer@rajpolice.gov.in",
+      "website": "https://police.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.453,
+        "lng": 74.641
+      },
+      "working_hours": "24x7 (Office: Mon–Sat: 10:00 AM – 5:00 PM)",
+      "closed_on": "Open 24x7 for emergencies",
+      "services": [
+        "District Police Administration",
+        "FIR Supervision",
+        "Passport Verification Clearance",
+        "Crime Investigation & Special Cell",
+        "Women & Child Safety Helpline",
+        "Cyber Crime Reporting"
+      ],
+      "landmark": "Civil Lines, near Collectorate",
+      "officers": [
+        {
+          "name": "Smt. Vandita Rana",
+          "designation": "Superintendent of Police (SP), Ajmer",
+          "service": "IPS",
+          "phone": "0145-2629910",
+          "email": "sp.ajmer@rajpolice.gov.in",
+          "source_url": "https://police.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://police.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 205,
+      "name": "Police Control Room (PCR) & Emergency Response - Ajmer",
+      "type": "Police Station",
+      "category": "police",
+      "department": "Rajasthan Police",
+      "district": "Ajmer",
+      "address": "District Police Control Room, SP Office Compound, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2629166",
+      "fax": "",
+      "email": "ajmersp24x7@gmail.com",
+      "website": "https://police.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4525,
+        "lng": 74.6408
+      },
+      "working_hours": "24x7 (Emergency Operations)",
+      "closed_on": "Open 24x7",
+      "services": [
+        "Dial 112 / Dial 100 Emergency Response",
+        "Patrol Car Dispatch",
+        "City Law & Order Wireless Communication",
+        "Public Assistance"
+      ],
+      "landmark": "Near SP Office",
+      "officers": [
+        {
+          "name": "PCR Incharge Officer",
+          "designation": "Inspector Incharge, Control Room",
+          "service": "Rajasthan Police",
+          "phone": "9530422205",
+          "email": "ajmersp24x7@gmail.com",
+          "source_url": "https://police.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://police.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 69,
+      "name": "Ajmer Municipal Corporation (Nagar Nigam Ajmer)",
+      "type": "Municipal Corporation",
+      "category": "municipal",
+      "department": "Local Self Government Department",
+      "district": "Ajmer",
+      "address": "Nagar Nigam Bhawan, Near Jhalkari Bai Memorial, Panchsheel Nagar, Ajmer, Rajasthan 305004",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305004",
+      "phone": "0145-2429953",
+      "fax": "0145-2429920",
+      "email": "ajmermc@rajasthan.gov.in",
+      "website": "https://nagarnigamajmerudt.com",
+      "coordinates": {
+        "lat": 26.4518,
+        "lng": 74.6415
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Birth & Death Certificate Issuance",
+        "Urban Property Tax Assessment & Payment",
+        "Trade & Commercial Licences",
+        "Building Plan Sanctions",
+        "Door-to-door Sanitation & Waste Disposal",
+        "Street Light & Drainage Complaints"
+      ],
+      "landmark": "Near Jhalkari Bai Smarak, Panchsheel",
+      "officers": [
+        {
+          "name": "Shri Gaurav Budania",
+          "designation": "Commissioner, Ajmer Municipal Corporation",
+          "service": "IAS",
+          "phone": "0145-2429953",
+          "email": "ajmermc@rajasthan.gov.in",
+          "source_url": "https://nagarnigamajmerudt.com",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://nagarnigamajmerudt.com",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 68,
+      "name": "Regional Transport Office (RTO) - Ajmer",
+      "type": "RTO",
+      "category": "rto",
+      "department": "Transport Department",
+      "district": "Ajmer",
+      "address": "RTO Office Complex, Jaipur Road, Near Parbatpura Bypass, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2429641",
+      "fax": "",
+      "email": "rto.ajmer@rajasthan.gov.in",
+      "website": "https://transport.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4605,
+        "lng": 74.6502
+      },
+      "working_hours": "Mon–Fri: 10:00 AM – 5:00 PM",
+      "closed_on": "Saturday, Sunday & Public Holidays",
+      "services": [
+        "Permanent & Commercial Driving Licences",
+        "Vehicle Registration (RC Books)",
+        "Transport Permits (Bus & Truck)",
+        "Fitness Certificates",
+        "Transfer of Ownership & Hypothecation",
+        "Fancy Number Allotment"
+      ],
+      "landmark": "Jaipur Road, Near Parbatpura",
+      "officers": [
+        {
+          "name": "Regional Transport Officer",
+          "designation": "Regional Transport Officer (RTO), Ajmer",
+          "service": "Rajasthan Transport Service",
+          "phone": "0145-2429641",
+          "email": "rto.ajmer@rajasthan.gov.in",
+          "source_url": "https://transport.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://transport.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 206,
+      "name": "Chief Medical & Health Officer (CMHO) Office - Ajmer",
+      "type": "Health Department",
+      "category": "health",
+      "department": "Medical, Health & Family Welfare Department",
+      "district": "Ajmer",
+      "address": "CMHO Office Building, Near JLN Hospital, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2631111",
+      "fax": "",
+      "email": "cmho-ajm-rj@nic.in",
+      "website": "https://rajswasthya.nic.in",
+      "coordinates": {
+        "lat": 26.4485,
+        "lng": 74.638
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "District Health Administration",
+        "Universal Immunization Programs",
+        "Epidemic Prevention & Vector Borne Disease Control",
+        "Food Safety Licensing",
+        "Maternal & Child Health Care Oversight",
+        "Ayushman Arogya Mandir Administration"
+      ],
+      "landmark": "Near JLN Hospital",
+      "officers": [
+        {
+          "name": "Dr. Jyotsna Ranga",
+          "designation": "Chief Medical & Health Officer (CMHO)",
+          "service": "Rajasthan Medical Service",
+          "phone": "0145-2631111",
+          "email": "cmho-ajm-rj@nic.in",
+          "source_url": "https://rajswasthya.nic.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajswasthya.nic.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 207,
+      "name": "JLN Medical College & Associated Group of Hospitals - Ajmer",
+      "type": "Health Department",
+      "category": "health",
+      "department": "Department of Medical Education",
+      "district": "Ajmer",
+      "address": "JLN Medical College Campus, Kala Bagh, Near Patel Stadium, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2425050",
+      "fax": "0145-2431842",
+      "email": "principal.jlnmc.ajmr@rajasthan.gov.in",
+      "website": "https://jlnmcajmer.com",
+      "coordinates": {
+        "lat": 26.445,
+        "lng": 74.635
+      },
+      "working_hours": "24x7 (OPD: Mon–Sat: 8:00 AM – 2:00 PM)",
+      "closed_on": "Emergency services open 24x7",
+      "services": [
+        "24x7 Emergency & Trauma Centre",
+        "Outpatient & Inpatient Super-Speciality Care",
+        "General Medicine, Surgery, Orthopaedics, Cardiology",
+        "Pathology, Radiology & Blood Bank",
+        "Government Medical College Education"
+      ],
+      "landmark": "Near Patel Stadium, Kala Bagh",
+      "officers": [
+        {
+          "name": "Dr. Anil Samaria",
+          "designation": "Principal & Controller",
+          "service": "Medical Education Cadre",
+          "phone": "0145-2431842",
+          "email": "principal.jlnmc.ajmr@rajasthan.gov.in",
+          "source_url": "https://jlnmcajmer.com",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Dr. Arvind Khare",
+          "designation": "Medical Superintendent, JLN Hospital",
+          "service": "Medical Cadre",
+          "phone": "9414306114",
+          "email": "arvindkhare688@gmail.com",
+          "source_url": "https://jlnmcajmer.com",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://jlnmcajmer.com",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 222,
+      "name": "Government Mahila Hospital (Panna Dhay) - Ajmer",
+      "type": "Health Department",
+      "category": "health",
+      "department": "Medical & Health Department",
+      "district": "Ajmer",
+      "address": "Govt. Mahila Hospital, JLN Hospital Campus, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2789207",
+      "fax": "",
+      "email": "jlnmahilahospital@rajasthan.gov.in",
+      "website": "https://ajmer.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4445,
+        "lng": 74.6365
+      },
+      "working_hours": "24x7 (OPD: Mon–Sat: 8:00 AM – 2:00 PM)",
+      "closed_on": "Emergency services open 24x7",
+      "services": [
+        "Institutional Deliveries & Caesarean Section",
+        "Gynaecology & Obstetrics Care",
+        "Special Newborn Care Unit (SNCU)",
+        "Janani Suraksha Yojana Assistance"
+      ],
+      "landmark": "Behind Patel Stadium, JLN Campus",
+      "officers": [
+        {
+          "name": "Medical Superintendent (Mahila Hospital)",
+          "designation": "Medical Superintendent",
+          "service": "Rajasthan Medical Service",
+          "phone": "0145-2789207",
+          "email": "jlnmahilahospital@rajasthan.gov.in",
+          "source_url": "https://ajmer.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://ajmer.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 210,
+      "name": "Rajasthan Public Service Commission (RPSC) Headquarters - Ajmer",
+      "type": "Public Service Commission",
+      "category": "employment",
+      "department": "Rajasthan Public Service Commission",
+      "district": "Ajmer",
+      "address": "RPSC Complex, Ghooghara Ghati, Jaipur Road, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-5151200",
+      "fax": "0145-2425500",
+      "email": "rpsc-rj@nic.in",
+      "website": "https://rpsc.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.47,
+        "lng": 74.63
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "State Civil Services Examination (RAS/RTS)",
+        "Assistant Professor & Lecturer Recruitment",
+        "Sub-Inspector Police Selection",
+        "Recruitment Results & Answer Key Challenge",
+        "Candidate Grievance Helpdesk: 0145-2635002"
+      ],
+      "landmark": "Ghooghara Ghati, on Jaipur Road",
+      "officers": [
+        {
+          "name": "Chairman, RPSC",
+          "designation": "Hon'ble Chairman, Rajasthan Public Service Commission",
+          "service": "Constitutional Authority (Art. 316)",
+          "phone": "0145-5151200",
+          "email": "rpsc-rj@nic.in",
+          "source_url": "https://rpsc.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Secretary, RPSC",
+          "designation": "Secretary, Rajasthan Public Service Commission",
+          "service": "IAS",
+          "phone": "0145-2635200",
+          "email": "secy-rpsc-rj@nic.in",
+          "source_url": "https://rpsc.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rpsc.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 209,
+      "name": "Board of Secondary Education Rajasthan (RBSE) Headquarters - Ajmer",
+      "type": "Education Department",
+      "category": "education",
+      "department": "Secondary Education Department",
+      "district": "Ajmer",
+      "address": "Board of Secondary Education, Rajiv Gandhi Vidya Bhawan, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2632870",
+      "fax": "0145-2420429",
+      "email": "secretarybser@gmail.com",
+      "website": "https://rajeduboard.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.468,
+        "lng": 74.632
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Conduct of 10th & 12th Board Examinations",
+        "REET Teacher Eligibility Examination",
+        "Online Result Declarations",
+        "Duplicate Marksheet & Certificate Verification",
+        "School Affiliation & Curriculum Design"
+      ],
+      "landmark": "Rajiv Gandhi Vidya Bhawan, Civil Lines",
+      "officers": [
+        {
+          "name": "Secretary, RBSE",
+          "designation": "Secretary, Board of Secondary Education Rajasthan",
+          "service": "RAS (Senior Selection Scale)",
+          "phone": "0145-2420597",
+          "email": "secretarybser@gmail.com",
+          "source_url": "https://rajeduboard.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajeduboard.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 215,
+      "name": "District Education Officer (DEO) Office - Ajmer",
+      "type": "Education Department",
+      "category": "education",
+      "department": "Elementary & Secondary Education",
+      "district": "Ajmer",
+      "address": "DEO Office Compound, Near Patel Stadium, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2427016",
+      "fax": "",
+      "email": "deoajmer@rajasthan.gov.in",
+      "website": "https://rajshiksha.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.449,
+        "lng": 74.6395
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Government School District Administration",
+        "Teacher Service Records & Transfers",
+        "Mid-Day Meal Program Monitoring",
+        "RTE Fee Reimbursement & Admissions"
+      ],
+      "landmark": "Near Patel Stadium",
+      "officers": [
+        {
+          "name": "District Education Officer",
+          "designation": "District Education Officer (DEO), Ajmer",
+          "service": "Rajasthan Educational Service",
+          "phone": "0145-2427016",
+          "email": "deoajmer@rajasthan.gov.in",
+          "source_url": "https://rajshiksha.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajshiksha.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 214,
+      "name": "Ajmer Vidyut Vitran Nigam Ltd (AVVNL) Corporate Headquarters",
+      "type": "Electricity Board",
+      "category": "electricity",
+      "department": "Energy Department",
+      "district": "Ajmer",
+      "address": "Vidyut Bhawan, Panchsheel Nagar, Makarwali Road, Ajmer, Rajasthan 305004",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305004",
+      "phone": "0145-2627580",
+      "fax": "0145-2627440",
+      "email": "md@avvnl.com",
+      "website": "https://energy.rajasthan.gov.in/avvnl",
+      "coordinates": {
+        "lat": 26.471,
+        "lng": 74.645
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Managing Discom Electricity Distribution in 11 Districts",
+        "High Tension (HT) Industrial Load Approval",
+        "New Connection Application (Bijli Mitra Portal)",
+        "Transformer Replacement & Outage Resolution",
+        "Kisan Urja Suraksha (KUSUM) Solar Pump Scheme"
+      ],
+      "landmark": "Vidyut Bhawan, Panchsheel Nagar",
+      "officers": [
+        {
+          "name": "Managing Director, AVVNL",
+          "designation": "Managing Director (MD)",
+          "service": "IAS / DISCOM Board",
+          "phone": "0145-2627580",
+          "email": "md@avvnl.com",
+          "source_url": "https://energy.rajasthan.gov.in/avvnl",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Superintending Engineer (City Circle)",
+          "designation": "SE (Ajmer City Circle), AVVNL",
+          "service": "Engineering Cadre",
+          "phone": "0145-2627581",
+          "email": "seajmer@avvnl.com",
+          "source_url": "https://energy.rajasthan.gov.in/avvnl",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://energy.rajasthan.gov.in/avvnl",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 212,
+      "name": "Public Works Department (PWD) Division Office - Ajmer",
+      "type": "PWD Office",
+      "category": "pwd",
+      "department": "Public Works Department",
+      "district": "Ajmer",
+      "address": "PWD Division Campus, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2425775",
+      "fax": "",
+      "email": "eepwd.ajmer@rajasthan.gov.in",
+      "website": "https://pwd.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.448,
+        "lng": 74.642
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "District Roads & State Highway Maintenance",
+        "Public Buildings & Infrastructure Construction",
+        "Bridge & Culvert Works",
+        "PWD Contractor Enrolment"
+      ],
+      "landmark": "Civil Lines, Ajmer",
+      "officers": [
+        {
+          "name": "Executive Engineer (XEN) PWD",
+          "designation": "Executive Engineer, PWD Ajmer City Division",
+          "service": "Engineering Cadre",
+          "phone": "0145-2425775",
+          "email": "eepwd.ajmer@rajasthan.gov.in",
+          "source_url": "https://pwd.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://pwd.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 213,
+      "name": "Public Health Engineering Department (PHED) Division Office - Ajmer",
+      "type": "PHED Office",
+      "category": "phed",
+      "department": "Public Health Engineering Department",
+      "district": "Ajmer",
+      "address": "PHED Division Office, Near Anasagar Circular Road, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2621202",
+      "fax": "",
+      "email": "eephed.ajmer@rajasthan.gov.in",
+      "website": "https://phed.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.447,
+        "lng": 74.644
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Urban Water Supply Network",
+        "Bisalpur Ajmer Pipeline Water Distribution",
+        "New Domestic Water Connections",
+        "Water Contamination Redressal & Testing"
+      ],
+      "landmark": "Near Anasagar Lake Circular Road",
+      "officers": [
+        {
+          "name": "Executive Engineer (XEN) PHED",
+          "designation": "Executive Engineer, PHED Ajmer Division",
+          "service": "Engineering Cadre",
+          "phone": "0145-2621202",
+          "email": "eephed.ajmer@rajasthan.gov.in",
+          "source_url": "https://phed.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://phed.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 211,
+      "name": "District & Sessions Court - Ajmer",
+      "type": "Court",
+      "category": "court",
+      "department": "Judiciary",
+      "district": "Ajmer",
+      "address": "District & Sessions Court Complex, Court Road, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2427790",
+      "fax": "",
+      "email": "dcourt-ajm-rj@nic.in",
+      "website": "https://districts.ecourts.gov.in/ajmer",
+      "coordinates": {
+        "lat": 26.4489,
+        "lng": 74.6425
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "2nd/4th Saturday, Sunday & Court Holidays",
+      "services": [
+        "Civil & Criminal Judicial Trials",
+        "Motor Accident Claim Tribunals (MACT)",
+        "Family Courts & Succession Certificates",
+        "District Legal Services Authority (DLSA) Free Legal Aid"
+      ],
+      "landmark": "Court Campus, near Collectorate",
+      "officers": [
+        {
+          "name": "District & Sessions Judge Office",
+          "designation": "District & Sessions Judge, Ajmer",
+          "service": "Rajasthan Higher Judicial Service",
+          "phone": "0145-2427790",
+          "email": "dcourt-ajm-rj@nic.in",
+          "source_url": "https://districts.ecourts.gov.in/ajmer",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://districts.ecourts.gov.in/ajmer",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 70,
+      "name": "Block Development Office (BDO / Panchayat Samiti) - Ajmer Rural",
+      "type": "Block Office",
+      "category": "block",
+      "department": "Rural Development & Panchayati Raj",
+      "district": "Ajmer",
+      "address": "Panchayat Samiti Compound, Jaipur Road, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2432100",
+      "fax": "",
+      "email": "bdo.ajmer@rajasthan.gov.in",
+      "website": "https://rajpanchayat.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4555,
+        "lng": 74.645
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "MGNREGA Rural Employment Guarantee",
+        "Pradhan Mantri Awas Yojana (PMAY-G)",
+        "Swachh Bharat Mission (Grameen)",
+        "Social Security Pensions"
+      ],
+      "landmark": "Panchayat Samiti, Jaipur Road",
+      "officers": [
+        {
+          "name": "Block Development Officer (BDO)",
+          "designation": "Block Development Officer, Ajmer Rural",
+          "service": "Rajasthan Rural Development Service",
+          "phone": "0145-2432100",
+          "email": "bdo.ajmer@rajasthan.gov.in",
+          "source_url": "https://rajpanchayat.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajpanchayat.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 71,
+      "name": "Sub Registrar Office (Registration & Stamps) - Ajmer",
+      "type": "Registrar Office",
+      "category": "registration",
+      "department": "Inspector General of Registration & Stamps (IGRS)",
+      "district": "Ajmer",
+      "address": "Sub Registrar Office, Court Campus, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2425005",
+      "fax": "",
+      "email": "sro.ajmer@rajasthan.gov.in",
+      "website": "https://igrs.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4489,
+        "lng": 74.6422
+      },
+      "working_hours": "Mon–Fri: 10:00 AM – 5:00 PM",
+      "closed_on": "Saturday, Sunday & Public Holidays",
+      "services": [
+        "Property Sale Deed & Registry",
+        "e-Stamp Duty Verification",
+        "Power of Attorney & Will Registrations",
+        "Encumbrance Certificates"
+      ],
+      "landmark": "Near Court Campus, Civil Lines",
+      "officers": [
+        {
+          "name": "Sub Registrar Officer",
+          "designation": "Sub Registrar, Ajmer",
+          "service": "State Registration Cadre",
+          "phone": "0145-2425005",
+          "email": "sro.ajmer@rajasthan.gov.in",
+          "source_url": "https://igrs.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://igrs.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 72,
+      "name": "District Employment Exchange Office - Ajmer",
+      "type": "Employment Office",
+      "category": "employment",
+      "department": "Department of Skills, Employment & Entrepreneurship",
+      "district": "Ajmer",
+      "address": "District Employment Office, Near Collectorate, Civil Lines, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2421100",
+      "fax": "",
+      "email": "employment.ajmer@rajasthan.gov.in",
+      "website": "https://employment.livelihoods.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4475,
+        "lng": 74.639
+      },
+      "working_hours": "Mon–Fri: 10:00 AM – 5:00 PM",
+      "closed_on": "Saturday, Sunday & Public Holidays",
+      "services": [
+        "Yuva Sambal Yojana (Unemployment Allowance Registration)",
+        "State Employment Portal Registration",
+        "District Job Fairs & Career Counselling"
+      ],
+      "landmark": "Near Collectorate Area",
+      "officers": [],
+      "source_url": "https://employment.livelihoods.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 216,
+      "name": "Income Tax Office - Ajmer",
+      "type": "Income Tax",
+      "category": "incometax",
+      "department": "Central Board of Direct Taxes, Ministry of Finance",
+      "district": "Ajmer",
+      "address": "Aayakar Bhawan, Vaishali Nagar, Ajmer, Rajasthan 305004",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305004",
+      "phone": "0145-2641200",
+      "fax": "",
+      "email": "ajmer.ito@incometax.gov.in",
+      "website": "https://incometaxindia.gov.in",
+      "coordinates": {
+        "lat": 26.454,
+        "lng": 74.646
+      },
+      "working_hours": "Mon–Fri: 9:30 AM – 6:00 PM",
+      "closed_on": "Saturday, Sunday & Central Govt Holidays",
+      "services": [
+        "Income Tax Return & Assessment Enquiries",
+        "PAN Card Correction & Grievance",
+        "TDS Verification & Taxpayer Assistance"
+      ],
+      "landmark": "Aayakar Bhawan, Vaishali Nagar",
+      "officers": [],
+      "source_url": "https://incometaxindia.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 217,
+      "name": "Labour Department Office - Ajmer",
+      "type": "Labour Office",
+      "category": "labour",
+      "department": "Labour Department, Rajasthan",
+      "district": "Ajmer",
+      "address": "Labour Department Office, Shastri Nagar, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2425660",
+      "fax": "",
+      "email": "labour.ajmer@rajasthan.gov.in",
+      "website": "https://labour.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4495,
+        "lng": 74.641
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Building & Other Construction Workers (BOCW) Welfare Board Registration",
+        "Minimum Wages Enforcement & Factory Grievances",
+        "Industrial Dispute Resolution"
+      ],
+      "landmark": "Shastri Nagar",
+      "officers": [],
+      "source_url": "https://labour.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 218,
+      "name": "District Food & Civil Supplies Office - Ajmer",
+      "type": "Food & Civil Supplies",
+      "category": "food_supply",
+      "department": "Food & Civil Supplies Department",
+      "district": "Ajmer",
+      "address": "District Supply Office (DSO), Collectorate Campus, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2427350",
+      "fax": "",
+      "email": "dso.ajmer@rajasthan.gov.in",
+      "website": "https://food.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.4505,
+        "lng": 74.643
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "NFSA Ration Card Issuance & Member Addition",
+        "Fair Price Shop (FPS) Ration Allocations",
+        "Consumer Grievance Redressal & Quality Inspections"
+      ],
+      "landmark": "Collectorate Campus",
+      "officers": [
+        {
+          "name": "District Supply Officer (DSO)",
+          "designation": "District Supply Officer, Ajmer",
+          "service": "Rajasthan Food & Civil Supplies Service",
+          "phone": "0145-2427350",
+          "email": "dso.ajmer@rajasthan.gov.in",
+          "source_url": "https://food.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://food.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 219,
+      "name": "Post Office Passport Seva Kendra (POPSK) - Ajmer",
+      "type": "Passport Office",
+      "category": "passport",
+      "department": "Ministry of External Affairs & Department of Posts",
+      "district": "Ajmer",
+      "address": "Head Post Office Building, Station Road, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "1800-258-1800",
+      "fax": "",
+      "email": "rpo.jaipur@mea.gov.in",
+      "website": "https://passportindia.gov.in",
+      "coordinates": {
+        "lat": 26.4535,
+        "lng": 74.6395
+      },
+      "working_hours": "Mon–Fri: 9:00 AM – 5:00 PM",
+      "closed_on": "Saturday, Sunday & Public Holidays",
+      "services": [
+        "Normal & Fresh Passport Applications",
+        "Passport Document Verification & Biometrics",
+        "Police Clearance Certificate (PCC) Appointment"
+      ],
+      "landmark": "Inside Head Post Office Campus, Station Road",
+      "officers": [],
+      "source_url": "https://passportindia.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 224,
+      "name": "Head Post Office (HPO) - Ajmer",
+      "type": "Post Office",
+      "category": "postoffice",
+      "department": "Department of Posts, Ministry of Communications",
+      "district": "Ajmer",
+      "address": "Ajmer Head Post Office, Station Road, Ajmer, Rajasthan 305001",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "pincode": "305001",
+      "phone": "0145-2429636",
+      "fax": "",
+      "email": "hpoajmer@indiapost.gov.in",
+      "website": "https://indiapost.gov.in",
+      "coordinates": {
+        "lat": 26.4532,
+        "lng": 74.6398
+      },
+      "working_hours": "Mon–Sat: 9:00 AM – 5:00 PM",
+      "closed_on": "Sunday & Central Govt Holidays",
+      "services": [
+        "Speed Post, Registered Article Booking",
+        "Post Office Savings Bank (POSB) & Mahila Samman",
+        "Aadhaar Update Enrolment Centre",
+        "India Post Payments Bank (IPPB)"
+      ],
+      "landmark": "Station Road, opposite Ajmer Railway Station",
+      "officers": [
+        {
+          "name": "Senior Postmaster",
+          "designation": "Senior Postmaster, Ajmer HPO",
+          "service": "Department of Posts",
+          "phone": "0145-2429636",
+          "email": "hpoajmer@indiapost.gov.in",
+          "source_url": "https://indiapost.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://indiapost.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 4,
+      "name": "District Collector & District Magistrate Office - Jaipur",
+      "type": "District Collector",
+      "category": "collectorate",
+      "department": "Revenue Department",
+      "district": "Jaipur",
+      "address": "Collectorate Campus, Bani Park, Near Collectorate Circle, Jaipur, Rajasthan 302016",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302016",
+      "phone": "0141-2209001",
+      "fax": "0141-2209002",
+      "email": "dm-jaip-rj@nic.in",
+      "website": "https://jaipur.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.9248,
+        "lng": 75.7915
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Revenue Records",
+        "Caste Certificate",
+        "Income Certificate",
+        "Domicile Certificate",
+        "Arms Licence",
+        "Disaster Management",
+        "Election Management",
+        "Public Grievance Redressal",
+        "Law & Order"
+      ],
+      "landmark": "Collectorate Circle, Bani Park",
+      "officers": [
+        {
+          "name": "Shri Sandesh Nayak",
+          "designation": "District Collector & District Magistrate",
+          "service": "IAS",
+          "phone": "0141-2209001",
+          "email": "dm-jaip-rj@nic.in",
+          "source_url": "https://jaipur.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://jaipur.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 121,
+      "name": "Government Secretariat (Mantralaya) - Jaipur",
+      "type": "State Secretariat",
+      "category": "collectorate",
+      "department": "Department of Administrative Reforms",
+      "district": "Jaipur",
+      "address": "Government Secretariat, Bhagwan Das Road, C-Scheme, Jaipur, Rajasthan 302005",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302005",
+      "phone": "0141-2227478",
+      "fax": "0141-2227114",
+      "email": "cs-rajasthan@nic.in",
+      "website": "https://rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.907,
+        "lng": 75.792
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Apex State Administration",
+        "Cabinet Decisions",
+        "Departmental Policy Formulations",
+        "State Grievance Portal"
+      ],
+      "landmark": "Near Statue Circle, Bhagwan Das Road",
+      "officers": [
+        {
+          "name": "Chief Secretary Office",
+          "designation": "Chief Secretary, Government of Rajasthan",
+          "service": "IAS",
+          "phone": "0141-2227478",
+          "email": "cs-rajasthan@nic.in",
+          "source_url": "https://rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 123,
+      "name": "District Land Records (DLC) & Settlement Office - Jaipur",
+      "type": "Land Records",
+      "category": "land",
+      "department": "Revenue Department",
+      "district": "Jaipur",
+      "address": "DLC Office, Collectorate Campus, Bani Park, Jaipur, Rajasthan 302016",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302016",
+      "phone": "0141-2227044",
+      "fax": "",
+      "email": "landrecords.jaipur@rajasthan.gov.in",
+      "website": "https://landrecords.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.925,
+        "lng": 75.791
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Jamabandi (Land Ownership Records)",
+        "Khasra Map Copies",
+        "Land Conversion / DLC Rates",
+        "Mutation (Namantran)",
+        "Revenue Survey Verification"
+      ],
+      "landmark": "Collectorate Campus, Bani Park",
+      "officers": [],
+      "source_url": "https://landrecords.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 102,
+      "name": "Sub Divisional Magistrate (SDM) Office - Jaipur City",
+      "type": "SDM Office",
+      "category": "tehsil",
+      "department": "Revenue Department",
+      "district": "Jaipur",
+      "address": "SDM Office Campus, Bani Park, Jaipur, Rajasthan 302016",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302016",
+      "phone": "0141-2561013",
+      "fax": "",
+      "email": "sdm.jaipurcity@rajasthan.gov.in",
+      "website": "https://jaipur.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.924,
+        "lng": 75.7905
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Revenue Court Proceedings",
+        "Magisterial Inquiries",
+        "Caste & Domicile Verification",
+        "Law & Order Maintenance"
+      ],
+      "landmark": "Bani Park, near Collectorate",
+      "officers": [
+        {
+          "name": "Sub Divisional Magistrate (City)",
+          "designation": "Sub Divisional Officer & Magistrate (SDM)",
+          "service": "RAS",
+          "phone": "0141-2561013",
+          "email": "sdm.jaipurcity@rajasthan.gov.in",
+          "source_url": "https://jaipur.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://jaipur.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 103,
+      "name": "Tehsil Office - Jaipur City",
+      "type": "Tehsil Office",
+      "category": "tehsil",
+      "department": "Revenue Department",
+      "district": "Jaipur",
+      "address": "Tehsil Campus, Bani Park, Jaipur, Rajasthan 302016",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302016",
+      "phone": "0141-2565003",
+      "fax": "",
+      "email": "tehsildar.jaipur@rajasthan.gov.in",
+      "website": "https://jaipur.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.9242,
+        "lng": 75.7912
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Land Record Copies",
+        "Mutation Orders",
+        "Agriculture Certificate",
+        "Income Certificate Verification"
+      ],
+      "landmark": "Near Collectorate Circle",
+      "officers": [
+        {
+          "name": "Tehsildar Office Jaipur",
+          "designation": "Tehsildar (City)",
+          "service": "Rajasthan Tehsildar Service",
+          "phone": "0141-2565003",
+          "email": "tehsildar.jaipur@rajasthan.gov.in",
+          "source_url": "https://jaipur.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://jaipur.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 125,
+      "name": "SDM & Tehsil Office - Sanganer",
+      "type": "SDM Office",
+      "category": "tehsil",
+      "department": "Revenue Department",
+      "district": "Jaipur",
+      "address": "Tehsil Complex, Main Bazar Road, Sanganer, Jaipur, Rajasthan 302029",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302029",
+      "phone": "0141-2731050",
+      "fax": "",
+      "email": "sdm.sanganer@rajasthan.gov.in",
+      "website": "https://jaipur.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.818,
+        "lng": 75.776
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Revenue Courts",
+        "Sanganer Tehsil Land Records",
+        "Certificates",
+        "Panchayat Coordination"
+      ],
+      "landmark": "Near Sanganer Stadium",
+      "officers": [
+        {
+          "name": "SDM Sanganer",
+          "designation": "Sub Divisional Magistrate, Sanganer",
+          "service": "RAS",
+          "phone": "0141-2731050",
+          "email": "sdm.sanganer@rajasthan.gov.in",
+          "source_url": "https://jaipur.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://jaipur.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 126,
+      "name": "SDM & Tehsil Office - Amber",
+      "type": "SDM Office",
+      "category": "tehsil",
+      "department": "Revenue Department",
+      "district": "Jaipur",
+      "address": "Tehsil Compound, Near Amber Fort Road, Amer, Jaipur, Rajasthan 302028",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302028",
+      "phone": "0141-2530222",
+      "fax": "",
+      "email": "sdm.amber@rajasthan.gov.in",
+      "website": "https://jaipur.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.9855,
+        "lng": 75.851
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Amer Sub-Division Land Records",
+        "Mutation",
+        "Magisterial Services",
+        "Revenue Certificates"
+      ],
+      "landmark": "Near Amer Fort Road",
+      "officers": [],
+      "source_url": "https://jaipur.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 101,
+      "name": "Police Commissionerate - Jaipur",
+      "type": "Police Station",
+      "category": "police",
+      "department": "Rajasthan Police",
+      "district": "Jaipur",
+      "address": "Police Commissionerate, Near Government Hostel, M.I. Road, Ashok Nagar, Jaipur, Rajasthan 302001",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302001",
+      "phone": "0141-2362100",
+      "fax": "0141-2388436",
+      "email": "cp-jaipur-rj@nic.in",
+      "website": "https://police.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.9165,
+        "lng": 75.798
+      },
+      "working_hours": "24x7 (Office: Mon–Sat: 10:00 AM – 6:00 PM)",
+      "closed_on": "Open 24x7 for emergencies",
+      "services": [
+        "Commissioner of Police Desk",
+        "FIR Registration",
+        "Passport Verification Clearance",
+        "Crime Branch Special Investigation",
+        "Traffic Control Management",
+        "Cyber Crime Cell",
+        "Women Safety Helpline"
+      ],
+      "landmark": "Near Government Hostel Crossing, M.I. Road",
+      "officers": [
+        {
+          "name": "Shri Sachin Mittal",
+          "designation": "Commissioner of Police, Jaipur",
+          "service": "IPS",
+          "phone": "0141-2362100",
+          "email": "cp-jaipur-rj@nic.in",
+          "source_url": "https://police.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Additional Commissioner of Police (HQ)",
+          "designation": "Additional Police Commissioner (I)",
+          "service": "IPS",
+          "phone": "0141-2388436",
+          "email": "addlcp1-jpr-rj@nic.in",
+          "source_url": "https://police.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://police.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 127,
+      "name": "Police Control Room (Abhay Command Centre) - Jaipur",
+      "type": "Police Station",
+      "category": "police",
+      "department": "Rajasthan Police",
+      "district": "Jaipur",
+      "address": "Abhay Command and Control Centre, Police Commissionerate, M.I. Road, Jaipur, Rajasthan 302001",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302001",
+      "phone": "0141-2388435",
+      "fax": "",
+      "email": "pcr.commissionerate.jaipur@rajpolice.gov.in",
+      "website": "https://police.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.9168,
+        "lng": 75.7983
+      },
+      "working_hours": "24x7 (Emergency Dispatch)",
+      "closed_on": "Open 24x7",
+      "services": [
+        "Dial 112 / Dial 100 Emergency Control",
+        "CCTV City Surveillance Monitoring",
+        "Emergency PCR Van Dispatch",
+        "Traffic Violation Monitoring"
+      ],
+      "landmark": "Commissionerate Complex",
+      "officers": [
+        {
+          "name": "Control Room Incharge",
+          "designation": "Assistant Commissioner of Police (Control Room)",
+          "service": "RPS",
+          "phone": "9530424852",
+          "email": "pcr.commissionerate.jaipur@rajpolice.gov.in",
+          "source_url": "https://police.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://police.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 14,
+      "name": "Jaipur Municipal Corporation Greater (Nagar Nigam Greater)",
+      "type": "Municipal Corporation",
+      "category": "municipal",
+      "department": "Local Self Government Department",
+      "district": "Jaipur",
+      "address": "Municipal Corporation HQ, Pandit Deendayal Upadhyay Bhawan, Lal Kothi, Tonk Road, Jaipur, Rajasthan 302015",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302015",
+      "phone": "0141-2742823",
+      "fax": "0141-2742404",
+      "email": "commissioner.jmc@rajasthan.gov.in",
+      "website": "https://jaipurmc.org",
+      "coordinates": {
+        "lat": 26.8862,
+        "lng": 75.8033
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Urban Property Tax Collection",
+        "Building Construction Permissions",
+        "Birth & Death Certificate Registration",
+        "Trade Licence Issuance",
+        "Solid Waste Management",
+        "Street Light Maintenance",
+        "Sewerage Redressal"
+      ],
+      "landmark": "Near SMS Stadium & Vidhan Sabha, Lal Kothi",
+      "officers": [
+        {
+          "name": "Shri Om Prakash Kasera",
+          "designation": "Commissioner, Municipal Corporation Greater",
+          "service": "IAS",
+          "phone": "0141-2742823",
+          "email": "commissioner.jmc@rajasthan.gov.in",
+          "source_url": "https://jaipurmc.org",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Shri Narendra Kumar Bansal",
+          "designation": "Additional Commissioner (Headquarters)",
+          "service": "IAS",
+          "phone": "0141-2744273",
+          "email": "addcomm.jmc@rajasthan.gov.in",
+          "source_url": "https://jaipurmc.org",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Smt. Shefali Kushwaha",
+          "designation": "Additional Commissioner (Planning)",
+          "service": "RAS",
+          "phone": "0141-2740510",
+          "email": "dcplanning1.jmc@rajasthan.gov.in",
+          "source_url": "https://jaipurmc.org",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://jaipurmc.org",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 128,
+      "name": "Jaipur Municipal Corporation Heritage (Nagar Nigam Heritage)",
+      "type": "Municipal Corporation",
+      "category": "municipal",
+      "department": "Local Self Government Department",
+      "district": "Jaipur",
+      "address": "Old Police Headquarters Building, Jaleb Chowk, Badi Chaupar, Walled City, Jaipur, Rajasthan 302002",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302002",
+      "phone": "0141-2602202",
+      "fax": "0141-2602201",
+      "email": "heritage.jmc@rajasthan.gov.in",
+      "website": "https://jaipurmcheritage.org",
+      "coordinates": {
+        "lat": 26.9255,
+        "lng": 75.828
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Walled City Heritage Maintenance",
+        "Sanitation & Heritage Preservation",
+        "Property Tax & Assessment",
+        "Building NOCs in Walled City",
+        "Trade Licences & Encroachment Removal"
+      ],
+      "landmark": "Jaleb Chowk, Near Badi Chaupar & City Palace",
+      "officers": [
+        {
+          "name": "Commissioner Office (Heritage)",
+          "designation": "Commissioner, Municipal Corporation Heritage",
+          "service": "IAS",
+          "phone": "0141-2602202",
+          "email": "heritage.jmc@rajasthan.gov.in",
+          "source_url": "https://jaipurmcheritage.org",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://jaipurmcheritage.org",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 124,
+      "name": "Jaipur Development Authority (JDA)",
+      "type": "Development Authority",
+      "category": "municipal",
+      "department": "Urban Development & Housing Department",
+      "district": "Jaipur",
+      "address": "JDA Complex, Ram Kishore Vyas Bhawan, Indira Circle, Jawahar Lal Nehru Marg, Jaipur, Rajasthan 302004",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302004",
+      "phone": "0141-2569696",
+      "fax": "0141-2569777",
+      "email": "jda@rajasthan.gov.in",
+      "website": "https://jda.urban.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.895,
+        "lng": 75.802
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Urban Master Plan 2025",
+        "Residential Colony Approvals",
+        "JDA Lease Deed (Patta) Issuance",
+        "Commercial Plot Auctions",
+        "Flyovers & Urban Road Projects",
+        "Building Plan Approvals"
+      ],
+      "landmark": "Indira Circle, JLN Marg",
+      "officers": [
+        {
+          "name": "Jaipur Development Commissioner (JDC)",
+          "designation": "Jaipur Development Commissioner",
+          "service": "IAS",
+          "phone": "0141-2569696",
+          "email": "jdc-jda-rj@nic.in",
+          "source_url": "https://jda.urban.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Secretary, JDA",
+          "designation": "Secretary, Jaipur Development Authority",
+          "service": "RAS",
+          "phone": "0141-2570022",
+          "email": "secy-jda-rj@nic.in",
+          "source_url": "https://jda.urban.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://jda.urban.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 10,
+      "name": "Regional Transport Office (RTO) - Jaipur",
+      "type": "RTO",
+      "category": "rto",
+      "department": "Transport Department",
+      "district": "Jaipur",
+      "address": "RTO Office Complex, Transport Nagar, Agra Road, Jaipur, Rajasthan 302004",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302004",
+      "phone": "0141-2741555",
+      "fax": "0141-2741666",
+      "email": "rto.jaipur@rajasthan.gov.in",
+      "website": "https://transport.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.8985,
+        "lng": 75.852
+      },
+      "working_hours": "Mon–Fri: 9:30 AM – 6:00 PM",
+      "closed_on": "Saturday, Sunday & Public Holidays",
+      "services": [
+        "Permanent & Commercial Driving Licences",
+        "Vehicle Registration (RC)",
+        "National Permits & Stage Carriage Permits",
+        "Fitness Test Certification",
+        "Transfer of Ownership & Hypothecation NOC",
+        "Fancy Number Auctions"
+      ],
+      "landmark": "Transport Nagar, Agra Road",
+      "officers": [
+        {
+          "name": "Regional Transport Officer",
+          "designation": "Regional Transport Officer (RTO), Jaipur",
+          "service": "Rajasthan Transport Service",
+          "phone": "0141-2741555",
+          "email": "rto.jaipur@rajasthan.gov.in",
+          "source_url": "https://transport.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://transport.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 129,
+      "name": "District Transport Office (DTO) - Jagatpura, Jaipur",
+      "type": "RTO",
+      "category": "rto",
+      "department": "Transport Department",
+      "district": "Jaipur",
+      "address": "DTO Campus, Model Town, Jagatpura, Jaipur, Rajasthan 302017",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302017",
+      "phone": "0141-2751414",
+      "fax": "",
+      "email": "dto.jagatpura@rajasthan.gov.in",
+      "website": "https://transport.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.832,
+        "lng": 75.824
+      },
+      "working_hours": "Mon–Fri: 9:30 AM – 6:00 PM",
+      "closed_on": "Saturday, Sunday & Public Holidays",
+      "services": [
+        "Learner Licences & Driving Skill Tests",
+        "Two-Wheeler & Private Car RC",
+        "Address Change in RC & DL",
+        "Pollution Under Control Coordination"
+      ],
+      "landmark": "Model Town, Jagatpura",
+      "officers": [
+        {
+          "name": "District Transport Officer (DTO)",
+          "designation": "District Transport Officer, Jagatpura",
+          "service": "Rajasthan Transport Service",
+          "phone": "0141-2751414",
+          "email": "dto.jagatpura@rajasthan.gov.in",
+          "source_url": "https://transport.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://transport.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 106,
+      "name": "Chief Medical & Health Officer (CMHO) Office - Jaipur I",
+      "type": "Health Department",
+      "category": "health",
+      "department": "Medical, Health & Family Welfare Department",
+      "district": "Jaipur",
+      "address": "CMHO Office Zone-I, Opposite Mental Hospital, Main Sethi Colony Road, Jaipur, Rajasthan 302004",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302004",
+      "phone": "0141-2605858",
+      "fax": "0141-2605859",
+      "email": "cmho1-jaip-rj@nic.in",
+      "website": "https://rajswasthya.nic.in",
+      "coordinates": {
+        "lat": 26.902,
+        "lng": 75.841
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "District Health Administration (Zone I)",
+        "PCPNDT Act Inspections",
+        "Universal Immunization Program",
+        "Epidemic & Dengue Surveillance",
+        "Food Safety Licensing & Sampling",
+        "Ayushman Arogya Mandir Oversight"
+      ],
+      "landmark": "Opposite Psychiatric Hospital, Sethi Colony",
+      "officers": [
+        {
+          "name": "Chief Medical & Health Officer (Zone-I)",
+          "designation": "CMHO Jaipur-I",
+          "service": "Rajasthan Medical Service",
+          "phone": "0141-2605858",
+          "email": "cmho1-jaip-rj@nic.in",
+          "source_url": "https://rajswasthya.nic.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajswasthya.nic.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 107,
+      "name": "Chief Medical & Health Officer (CMHO) Office - Jaipur II",
+      "type": "Health Department",
+      "category": "health",
+      "department": "Medical, Health & Family Welfare Department",
+      "district": "Jaipur",
+      "address": "CMHO Office Zone-II, Swasthya Bhawan Complex / Sethi Colony, Jaipur, Rajasthan 302004",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302004",
+      "phone": "0141-2603426",
+      "fax": "",
+      "email": "cmho2-jaip-rj@nic.in",
+      "website": "https://rajswasthya.nic.in",
+      "coordinates": {
+        "lat": 26.9025,
+        "lng": 75.8415
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "District Health Administration (Zone II)",
+        "Rural Health Sub-Centres",
+        "Maternal & Child Health Tracking",
+        "National Tuberculosis Elimination Program"
+      ],
+      "landmark": "Sethi Colony",
+      "officers": [
+        {
+          "name": "Chief Medical & Health Officer (Zone-II)",
+          "designation": "CMHO Jaipur-II",
+          "service": "Rajasthan Medical Service",
+          "phone": "0141-2603426",
+          "email": "cmho2-jaip-rj@nic.in",
+          "source_url": "https://rajswasthya.nic.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajswasthya.nic.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 108,
+      "name": "Sawai Man Singh (SMS) Medical College & Hospital - Jaipur",
+      "type": "Health Department",
+      "category": "health",
+      "department": "Department of Medical Education",
+      "district": "Jaipur",
+      "address": "SMS Medical College & Hospital Campus, Jawahar Lal Nehru Marg, Gangawal Park, Adarsh Nagar, Jaipur, Rajasthan 302004",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302004",
+      "phone": "0141-2619020",
+      "fax": "0141-2619171",
+      "email": "principalsmsmc@rajasthan.gov.in",
+      "website": "https://smsmedicalcollege.com",
+      "coordinates": {
+        "lat": 26.905,
+        "lng": 75.816
+      },
+      "working_hours": "24x7 (OPD: Mon–Sat: 8:00 AM – 2:00 PM)",
+      "closed_on": "Emergency Open 24x7",
+      "services": [
+        "Apex Super-Speciality Hospital",
+        "Trauma & Emergency Care 24x7",
+        "Cardiology, Neurology, Oncology OPD",
+        "Free Diagnostics & Generic Medicines",
+        "Government Medical College Admissions & Administration"
+      ],
+      "landmark": "Gangawal Park, JLN Marg",
+      "officers": [
+        {
+          "name": "Dr. Deepak Maheshwari",
+          "designation": "Principal & Controller",
+          "service": "Medical Cadre",
+          "phone": "0141-2619020",
+          "email": "principalsmsmc@rajasthan.gov.in",
+          "source_url": "https://smsmedicalcollege.com",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Medical Superintendent Office",
+          "designation": "Medical Superintendent, SMS Hospital",
+          "service": "Medical Cadre",
+          "phone": "0141-2560291",
+          "email": "smshospital@gmail.com",
+          "source_url": "https://smsmedicalcollege.com",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://smsmedicalcollege.com",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 120,
+      "name": "Directorate of Medical & Health Services (Swasthya Bhawan) - Jaipur",
+      "type": "Health Department",
+      "category": "health",
+      "department": "Medical, Health & Family Welfare Department",
+      "district": "Jaipur",
+      "address": "Swasthya Bhawan, Tilak Marg, C-Scheme, Jaipur, Rajasthan 302005",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302005",
+      "phone": "0141-2220904",
+      "fax": "0141-2229858",
+      "email": "dhs-rj@nic.in",
+      "website": "https://rajswasthya.nic.in",
+      "coordinates": {
+        "lat": 26.9065,
+        "lng": 75.8015
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Statewide Public Health Policy",
+        "Mukhyamantri Ayushman Arogya Yojana",
+        "Drug Licensing (FDA Rajasthan)",
+        "Recruitment & Postings of Medical Officers"
+      ],
+      "landmark": "C-Scheme, Near Tilak Marg",
+      "officers": [
+        {
+          "name": "Director (Public Health)",
+          "designation": "Director, Medical & Health Services",
+          "service": "Rajasthan Medical Service",
+          "phone": "0141-2220904",
+          "email": "dhs-rj@nic.in",
+          "source_url": "https://rajswasthya.nic.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajswasthya.nic.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 119,
+      "name": "Directorate of School & Higher Education (Shiksha Sankul) - Jaipur",
+      "type": "Education Department",
+      "category": "education",
+      "department": "Department of Education",
+      "district": "Jaipur",
+      "address": "Shiksha Sankul Complex, Block 5, Jawahar Lal Nehru Marg, Jaipur, Rajasthan 302015",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302015",
+      "phone": "0141-2719074",
+      "fax": "0141-2706554",
+      "email": "shiksha-sankul@rajasthan.gov.in",
+      "website": "https://education.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.879,
+        "lng": 75.811
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Directorate of College Education",
+        "Rajasthan School Shiksha Parishad",
+        "Shiksha Setu & Shala Darpan Portal",
+        "Teacher Training & Curriculum",
+        "RTE 25% Free Admission Allotments"
+      ],
+      "landmark": "JLN Marg, Opposite OTS Jaipur",
+      "officers": [
+        {
+          "name": "Director, College Education",
+          "designation": "Commissioner & Director, College Education",
+          "service": "IAS",
+          "phone": "0141-2706554",
+          "email": "dce.raj@gmail.com",
+          "source_url": "https://hte.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://education.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 112,
+      "name": "District Education Officer (DEO) Secondary - Jaipur",
+      "type": "Education Department",
+      "category": "education",
+      "department": "Secondary Education Department",
+      "district": "Jaipur",
+      "address": "DEO Secondary Office, Shiksha Sankul Campus, JLN Marg, Jaipur, Rajasthan 302015",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302015",
+      "phone": "0141-2707386",
+      "fax": "",
+      "email": "deojaipur@rajasthan.gov.in",
+      "website": "https://education.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.8795,
+        "lng": 75.8115
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Secondary & Sr. Secondary School Recognition",
+        "CBSE/RBSE NOC for Private Schools",
+        "District Teacher Transfer & Grievance",
+        "Board Exam Centre Coordination"
+      ],
+      "landmark": "Inside Shiksha Sankul",
+      "officers": [
+        {
+          "name": "District Education Officer (Sec.)",
+          "designation": "District Education Officer (Secondary), Jaipur",
+          "service": "Rajasthan Educational Service",
+          "phone": "0141-2707386",
+          "email": "deojaipur@rajasthan.gov.in",
+          "source_url": "https://education.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://education.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 109,
+      "name": "Public Works Department (PWD) Headquarters - Rajasthan",
+      "type": "PWD Office",
+      "category": "pwd",
+      "department": "Public Works Department",
+      "district": "Jaipur",
+      "address": "Nirman Bhawan, Jacob Road, Civil Lines, Jaipur, Rajasthan 302006",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302006",
+      "phone": "0141-2222424",
+      "fax": "0141-2223847",
+      "email": "cepwd.jaipur@rajasthan.gov.in",
+      "website": "https://pwd.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.911,
+        "lng": 75.786
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "State Highway & Mega Highway Development",
+        "Contractor Registration (Class A/B/C/D)",
+        "Government Building & Bridge Construction",
+        "State Infrastructure Tenders"
+      ],
+      "landmark": "Nirman Bhawan, Jacob Road, Civil Lines",
+      "officers": [
+        {
+          "name": "Chief Engineer & Addl. Secy. PWD",
+          "designation": "Chief Engineer (Roads & Buildings)",
+          "service": "Engineering Cadre",
+          "phone": "0141-2222424",
+          "email": "cepwd.jaipur@rajasthan.gov.in",
+          "source_url": "https://pwd.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://pwd.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 110,
+      "name": "Public Health Engineering Department (PHED) Headquarters - Rajasthan",
+      "type": "PHED Office",
+      "category": "phed",
+      "department": "Public Health Engineering Department",
+      "district": "Jaipur",
+      "address": "Jal Bhawan, 2 Civil Lines, Jacob Road, Jaipur, Rajasthan 302006",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302006",
+      "phone": "0141-2227793",
+      "fax": "0141-2227794",
+      "email": "cephed.jaipur@rajasthan.gov.in",
+      "website": "https://phed.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.91,
+        "lng": 75.785
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Jal Jeevan Mission Implementation",
+        "Bisalpur Drinking Water Project",
+        "Urban & Rural Water Pipelines",
+        "Water Testing Laboratory Services",
+        "New Domestic & Commercial Water Connections"
+      ],
+      "landmark": "Jal Bhawan, Civil Lines",
+      "officers": [
+        {
+          "name": "Chief Engineer (Urban & NRW)",
+          "designation": "Chief Engineer, PHED Jaipur",
+          "service": "Engineering Cadre",
+          "phone": "0141-2227793",
+          "email": "cephed.jaipur@rajasthan.gov.in",
+          "source_url": "https://phed.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://phed.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 111,
+      "name": "Jaipur Vidyut Vitran Nigam Ltd (JVVNL) Headquarters",
+      "type": "Electricity Board",
+      "category": "electricity",
+      "department": "Energy Department",
+      "district": "Jaipur",
+      "address": "Vidyut Bhawan, Jyoti Nagar, Janpath, Jaipur, Rajasthan 302005",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302005",
+      "phone": "0141-2747048",
+      "fax": "0141-2747039",
+      "email": "md@jvvnl.com",
+      "website": "https://energy.rajasthan.gov.in/jvvnl",
+      "coordinates": {
+        "lat": 26.892,
+        "lng": 75.798
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "Discom Power Distribution",
+        "High Tension & Industrial Power Sanction",
+        "New Domestic Electricity Connection (Bijli Mitra)",
+        "Fault Redressal & Transformer Replacement",
+        "Rooftop Solar Net-Metering Approvals"
+      ],
+      "landmark": "Near Rajasthan Vidhan Sabha, Jyoti Nagar",
+      "officers": [
+        {
+          "name": "Managing Director, JVVNL",
+          "designation": "Managing Director (MD)",
+          "service": "IAS / DISCOM Board",
+          "phone": "0141-2747048",
+          "email": "md@jvvnl.com",
+          "source_url": "https://energy.rajasthan.gov.in/jvvnl",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        },
+        {
+          "name": "Superintending Engineer (City Circle)",
+          "designation": "SE (City Circle), JVVNL Jaipur",
+          "service": "Engineering Cadre",
+          "phone": "0141-2200555",
+          "email": "secity@jvvnl.com",
+          "source_url": "https://energy.rajasthan.gov.in/jvvnl",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://energy.rajasthan.gov.in/jvvnl",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 104,
+      "name": "Rajasthan High Court - Jaipur Bench",
+      "type": "Court",
+      "category": "court",
+      "department": "High Court of Judicature for Rajasthan",
+      "district": "Jaipur",
+      "address": "Rajasthan High Court Bench, Bhagwan Das Road, C-Scheme, Jaipur, Rajasthan 302005",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302005",
+      "phone": "0141-2227481",
+      "fax": "0141-2227653",
+      "email": "reggen-hcraj@nic.in",
+      "website": "https://hcraj.nic.in",
+      "coordinates": {
+        "lat": 26.908,
+        "lng": 75.795
+      },
+      "working_hours": "Mon–Fri: 10:00 AM – 5:00 PM",
+      "closed_on": "Saturday, Sunday & Gazetted Holidays",
+      "services": [
+        "Constitutional Writ Petitions",
+        "Civil & Criminal Appellate Jurisdiction",
+        "Public Interest Litigation (PIL)",
+        "e-Courts Case Status & Cause List"
+      ],
+      "landmark": "Statue Circle, Bhagwan Das Road",
+      "officers": [
+        {
+          "name": "Registrar General Office",
+          "designation": "Registrar General / Registrar (Judicial)",
+          "service": "Rajasthan Higher Judicial Service",
+          "phone": "0141-2227481",
+          "email": "reggen-hcraj@nic.in",
+          "source_url": "https://hcraj.nic.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://hcraj.nic.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 105,
+      "name": "District & Sessions Court - Jaipur Metropolitan I",
+      "type": "Court",
+      "category": "court",
+      "department": "Judiciary",
+      "district": "Jaipur",
+      "address": "District Court Complex, Bani Park, Near Collectorate, Jaipur, Rajasthan 302016",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302016",
+      "phone": "0141-2565012",
+      "fax": "",
+      "email": "dcourt-jaip-rj@nic.in",
+      "website": "https://districts.ecourts.gov.in/jaipur",
+      "coordinates": {
+        "lat": 26.924,
+        "lng": 75.7925
+      },
+      "working_hours": "Mon–Sat: 10:00 AM – 5:00 PM",
+      "closed_on": "2nd/4th Saturday, Sunday & Court Holidays",
+      "services": [
+        "District Civil & Criminal Trials",
+        "Motor Accident Claim Tribunals (MACT)",
+        "Special POCSO & Anti-Corruption Courts",
+        "Legal Aid (DLSA Jaipur) Assistance"
+      ],
+      "landmark": "Court Campus, Bani Park",
+      "officers": [],
+      "source_url": "https://districts.ecourts.gov.in/jaipur",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 21,
+      "name": "Regional Passport Office (RPO) & PSK - Jaipur",
+      "type": "Passport Office",
+      "category": "passport",
+      "department": "Ministry of External Affairs, Govt of India",
+      "district": "Jaipur",
+      "address": "Passport Seva Kendra, J-14, Jhalana Institutional Area, Jhalana Doongri, Jaipur, Rajasthan 302004",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302004",
+      "phone": "0141-2710641",
+      "fax": "0141-2710642",
+      "email": "rpo.jaipur@mea.gov.in",
+      "website": "https://passportindia.gov.in",
+      "coordinates": {
+        "lat": 26.877,
+        "lng": 75.828
+      },
+      "working_hours": "Mon–Fri: 9:00 AM – 5:00 PM",
+      "closed_on": "Saturday, Sunday & Central Govt Holidays",
+      "services": [
+        "Fresh Passport & Re-issue Appointments",
+        "Tatkaal Passport Processing",
+        "Police Clearance Certificate (PCC)",
+        "Surrender Certificate & Diplomatic Passports"
+      ],
+      "landmark": "Near Doordarshan Kendra, Jhalana Institutional Area",
+      "officers": [
+        {
+          "name": "Regional Passport Officer (RPO)",
+          "designation": "Regional Passport Officer, Jaipur",
+          "service": "Indian Foreign Service (IFS) / Central Passport Org",
+          "phone": "0141-2710641",
+          "email": "rpo.jaipur@mea.gov.in",
+          "source_url": "https://passportindia.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://passportindia.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 113,
+      "name": "Principal Chief Commissioner of Income Tax Office (Rajasthan)",
+      "type": "Income Tax",
+      "category": "incometax",
+      "department": "Central Board of Direct Taxes, Ministry of Finance",
+      "district": "Jaipur",
+      "address": "Aayakar Bhawan, Bhagwan Das Road, Near Statue Circle, Jaipur, Rajasthan 302005",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302005",
+      "phone": "0141-2362007",
+      "fax": "0141-2385150",
+      "email": "jaipur.ccit@incometax.gov.in",
+      "website": "https://incometaxindia.gov.in",
+      "coordinates": {
+        "lat": 26.9095,
+        "lng": 75.796
+      },
+      "working_hours": "Mon–Fri: 9:30 AM – 6:00 PM",
+      "closed_on": "Saturday, Sunday & Central Govt Holidays",
+      "services": [
+        "Direct Tax Administration (Rajasthan)",
+        "Tax Assessment & Appeals",
+        "PAN Card Grievance & Rectification",
+        "TDS Returns & Refund Processing"
+      ],
+      "landmark": "Aayakar Bhawan, Statue Circle",
+      "officers": [
+        {
+          "name": "Pr. Chief Commissioner of Income Tax",
+          "designation": "Principal CCIT, Rajasthan Cadre",
+          "service": "IRS (IT)",
+          "phone": "0141-2362007",
+          "email": "jaipur.ccit@incometax.gov.in",
+          "source_url": "https://incometaxindia.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://incometaxindia.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 118,
+      "name": "General Post Office (GPO) - Jaipur",
+      "type": "Post Office",
+      "category": "postoffice",
+      "department": "Department of Posts, Ministry of Communications",
+      "district": "Jaipur",
+      "address": "Jaipur GPO Building, M.I. Road, Opposite All India Radio, Jaipur, Rajasthan 302001",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302001",
+      "phone": "0141-2368740",
+      "fax": "",
+      "email": "gpojaipur@indiapost.gov.in",
+      "website": "https://indiapost.gov.in",
+      "coordinates": {
+        "lat": 26.9172,
+        "lng": 75.803
+      },
+      "working_hours": "Mon–Sat: 9:00 AM – 6:00 PM",
+      "closed_on": "Sunday & Gazetted Holidays",
+      "services": [
+        "Speed Post, Registered Parcel & EMS",
+        "Post Office Savings Bank (POSB) & PPF",
+        "Aadhaar Enrolment & Updation Centre",
+        "India Post Payments Bank (IPPB)",
+        "Philately Bureau & Postal Life Insurance"
+      ],
+      "landmark": "Opposite All India Radio, M.I. Road",
+      "officers": [
+        {
+          "name": "Chief Postmaster GPO",
+          "designation": "Chief Postmaster, Jaipur GPO",
+          "service": "Indian Postal Service",
+          "phone": "0141-2368740",
+          "email": "gpojaipur@indiapost.gov.in",
+          "source_url": "https://indiapost.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://indiapost.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 114,
+      "name": "Labour Commissioner Office - Rajasthan",
+      "type": "Labour Office",
+      "category": "labour",
+      "department": "Labour Department, Rajasthan",
+      "district": "Jaipur",
+      "address": "Shram Bhawan, Shanti Nagar, Hasanpura Road, Jaipur, Rajasthan 302006",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302006",
+      "phone": "0141-2450505",
+      "fax": "0141-2450506",
+      "email": "labcomm-rj@nic.in",
+      "website": "https://labour.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.9205,
+        "lng": 75.776
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "BOCW Construction Worker Welfare Scheme",
+        "Industrial Disputes Conciliation",
+        "Factory & Boiler Inspections",
+        "Minimum Wages Act Enforcement"
+      ],
+      "landmark": "Shram Bhawan, Hasanpura Road",
+      "officers": [
+        {
+          "name": "Labour Commissioner",
+          "designation": "Labour Commissioner & Special Secretary",
+          "service": "IAS",
+          "phone": "0141-2450505",
+          "email": "labcomm-rj@nic.in",
+          "source_url": "https://labour.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://labour.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 115,
+      "name": "Food & Civil Supplies Department (Headquarters) - Jaipur",
+      "type": "Food & Civil Supplies",
+      "category": "food_supply",
+      "department": "Food, Civil Supplies & Consumer Affairs",
+      "district": "Jaipur",
+      "address": "1st Floor, Food Building, Government Secretariat, Jaipur, Rajasthan 302005",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302005",
+      "phone": "0141-2227430",
+      "fax": "",
+      "email": "secy-food-rj@nic.in",
+      "website": "https://food.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.9075,
+        "lng": 75.7925
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "National Food Security Act (NFSA) Quotas",
+        "PDS Ration Card Digital Issuance",
+        "Fair Price Shop (FPS) Licensing",
+        "State Consumer Helpline: 1800-180-6030"
+      ],
+      "landmark": "Secretariat Complex",
+      "officers": [
+        {
+          "name": "Secretary & Commissioner",
+          "designation": "Secretary & Commissioner, Food & Civil Supplies",
+          "service": "IAS",
+          "phone": "0141-2227430",
+          "email": "secy-food-rj@nic.in",
+          "source_url": "https://food.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://food.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 116,
+      "name": "Sub Registrar Office (Registration & Stamps) - Jaipur I",
+      "type": "Registrar Office",
+      "category": "registration",
+      "department": "Registration & Stamps Department (IGRS)",
+      "district": "Jaipur",
+      "address": "Sub Registrar Office I, Collectorate Campus, Bani Park, Jaipur, Rajasthan 302016",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302016",
+      "phone": "0141-2564024",
+      "fax": "",
+      "email": "sro1.jaipur@rajasthan.gov.in",
+      "website": "https://igrs.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.9245,
+        "lng": 75.792
+      },
+      "working_hours": "Mon–Fri: 9:30 AM – 6:00 PM",
+      "closed_on": "Saturday, Sunday & Public Holidays",
+      "services": [
+        "Sale Deed & Property Registration",
+        "e-Stamping Verification",
+        "Power of Attorney & Will Registration",
+        "Encumbrance (NIL-Liability) Certificate"
+      ],
+      "landmark": "Collectorate Campus, Bani Park",
+      "officers": [
+        {
+          "name": "Sub Registrar Jaipur-I",
+          "designation": "Sub Registrar (I)",
+          "service": "State Registration Cadre",
+          "phone": "0141-2564024",
+          "email": "sro1.jaipur@rajasthan.gov.in",
+          "source_url": "https://igrs.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://igrs.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 117,
+      "name": "District Employment Exchange Office - Jaipur",
+      "type": "Employment Office",
+      "category": "employment",
+      "department": "Department of Skills, Employment & Entrepreneurship",
+      "district": "Jaipur",
+      "address": "District Employment Exchange, Subhash Nagar, Shastri Nagar, Jaipur, Rajasthan 302016",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302016",
+      "phone": "0141-2565100",
+      "fax": "",
+      "email": "employment.jaipur@rajasthan.gov.in",
+      "website": "https://employment.livelihoods.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.938,
+        "lng": 75.795
+      },
+      "working_hours": "Mon–Fri: 9:30 AM – 6:00 PM",
+      "closed_on": "Saturday, Sunday & Public Holidays",
+      "services": [
+        "Berojgari Bhatta (Mukhyamantri Yuva Sambal Yojana)",
+        "State Employment Card Registration",
+        "Rojgar Mela & Mega Job Fairs",
+        "Career Counselling for Youths"
+      ],
+      "landmark": "Subhash Nagar, Near Science Park",
+      "officers": [],
+      "source_url": "https://employment.livelihoods.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    },
+    {
+      "id": 122,
+      "name": "Block Development Office (BDO / Panchayat Samiti) - Jhotwara",
+      "type": "Block Office",
+      "category": "block",
+      "department": "Rural Development & Panchayati Raj Department",
+      "district": "Jaipur",
+      "address": "Panchayat Samiti Jhotwara Campus, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302012",
+      "phone": "0141-2702300",
+      "fax": "",
+      "email": "bdo.jhotwara@rajasthan.gov.in",
+      "website": "https://rajpanchayat.rajasthan.gov.in",
+      "coordinates": {
+        "lat": 26.945,
+        "lng": 75.748
+      },
+      "working_hours": "Mon–Sat: 9:30 AM – 6:00 PM",
+      "closed_on": "Sunday & Public Holidays",
+      "services": [
+        "MGNREGA Job Card Issuance & Work Sanction",
+        "Pradhan Mantri Awas Yojana (PMAY-G)",
+        "Panchayat Samiti Development Schemes",
+        "Rural Sanitation & Water Works"
+      ],
+      "landmark": "Kalwar Road, Jhotwara",
+      "officers": [
+        {
+          "name": "Block Development Officer (BDO)",
+          "designation": "Block Development Officer, Jhotwara",
+          "service": "Rajasthan Rural Development Service",
+          "phone": "0141-2702300",
+          "email": "bdo.jhotwara@rajasthan.gov.in",
+          "source_url": "https://rajpanchayat.rajasthan.gov.in",
+          "verified_date": "2025-10",
+          "verification_status": "verified"
+        }
+      ],
+      "source_url": "https://rajpanchayat.rajasthan.gov.in",
+      "last_verified": "2025-10",
+      "verification_status": "verified"
+    }
+  ]
+}
